@@ -43,6 +43,7 @@ function paraRecibir(codigo: string) {
 
 registrar({
   ruta: "mama",
+  oculta: true,
   nombre: icono("🌺") + "Mamá",
   async pintar() {
     if (!caja.dentro("mama"))

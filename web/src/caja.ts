@@ -30,6 +30,8 @@ export interface Caja {
   hacer(accion: Accion, id: number): Promise<void>;
   /** Trae plata de TuCOP. Responde si el saldo cambió de verdad. */
   traer(cop: number): Promise<boolean>;
+  /** Cambia saldo por billetes en MoneyGram. Responde si el saldo cambió de verdad. */
+  retirar(cop: number): Promise<boolean>;
 }
 
 /** Un pedido sigue vivo mientras la plata está guardada. */

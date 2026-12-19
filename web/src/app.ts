@@ -4,6 +4,7 @@ import { faltan } from "./dinero";
 export type Pantalla = {
   ruta: string;
   nombre: string;
+  oculta?: boolean; // no sale en el menú, pero su dirección funciona
   pintar: () => Promise<string>;
   acciones: Record<string, (valor: string) => unknown>;
 };
@@ -12,7 +13,7 @@ const pantallas: Pantalla[] = [];
 export const registrar = (p: Pantalla) => void pantallas.push(p);
 
 const $ = (id: string) => document.getElementById(id)!;
-const actual = () => pantallas.find((p) => `#${p.ruta}` === location.hash) ?? pantallas[0];
+const actual = () => pantallas.find((p) => `#${p.ruta}` === location.hash) ?? pantallas.find((p) => !p.oculta)!;
 
 /** Los nombres pueden venir de afuera: nunca se pintan como HTML. */
 export const limpio = (t: string) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -41,6 +42,7 @@ export async function refrescar() {
   }
   if (mio !== turno) return; // ya hay una versión más nueva en camino
   $("menu").innerHTML = pantallas
+    .filter((x) => !x.oculta)
     .map((x) => `<a href="#${x.ruta}"${x === p ? ' aria-current="page"' : ""}>${x.nombre}</a>`)
     .join("");
   if (html === pintado) return; // sin cambios: no se pierde el foco ni el toque

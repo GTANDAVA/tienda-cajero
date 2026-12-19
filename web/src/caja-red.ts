@@ -73,5 +73,6 @@ export function cajaRed(contrato: string, token: string, idTienda: string): Caja
       await (deTienda ? llamarConVarial : llamarConHuella)(contrato, accion, { id });
     },
     traer: async () => false, // el puente es simulado: el saldo real no cambia
+    retirar: async () => false, // MoneyGram es simulado: el saldo real no cambia
   };
 }

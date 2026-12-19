@@ -26,6 +26,7 @@ function tarjeta(p: Pedido) {
 
 registrar({
   ruta: "tendero",
+  oculta: true,
   nombre: icono("🏪") + "Tendero",
   async pintar() {
     if (!caja.dentro("tendero"))

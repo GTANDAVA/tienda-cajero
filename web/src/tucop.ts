@@ -4,9 +4,9 @@ import { caja } from "./conexion";
 import { pesos } from "./dinero";
 import { type Busqueda, buscar } from "./rutas";
 
-const MONTOS = [5_000, 10_000, 20_000];
+const MONTOS = [20_000, 40_000, 60_000];
 const PASOS = ["Su plata sale de TuCOP.", "Viaja por la mejor ruta.", "Llega a su saldo."];
-let cop = 10_000;
+let cop = 20_000;
 let hechos = 0;
 
 /** Lo último que respondió el buscador para cada monto; null es "sin precios ahora". */
@@ -18,7 +18,7 @@ const minutos = (n: number) => `${n} ${n === 1 ? "minuto" : "minutos"}`;
 /** Pregunta los precios sin hacer esperar a la pantalla. */
 async function consultar(monto: number) {
   precios.set(monto, await buscar(monto).catch(() => null));
-  if (location.hash === "#tucop") await refrescar();
+  await refrescar();
 }
 
 /** Marca un paso sin repintar toda la pantalla. */
@@ -55,6 +55,7 @@ registrar({
       ${resumen(precios.get(cop))}
       <ol class="pasos">${PASOS.map((t, i) => `<li data-n="${i + 1}" class="${i < hechos ? "hecho" : ""}">${t}</li>`).join("")}</ol>
       <button class="principal" data-accion="traer">Traer mi plata</button>
+      ${hechos === PASOS.length ? `<a class="seguir" href="#moneygram">Retirar en MoneyGram</a>` : ""}
     </section>`;
   },
   acciones: {

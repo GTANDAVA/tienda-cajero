@@ -9,7 +9,7 @@ const VALE = 60_000; // una cotización sirve un minuto
 const guardadas = new Map<number, { hora: number; busca: Promise<Busqueda> }>();
 
 /** Cuántos pesos vale hoy un dólar. */
-async function dolarHoy() {
+export async function dolarHoy() {
   const r = await fetch("https://open.er-api.com/v6/latest/USD", { signal: AbortSignal.timeout(8_000) });
   const cop = Number((await r.json()).rates?.COP);
   if (!(cop > 0)) throw new Error("Sin precio del dólar.");

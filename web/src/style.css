@@ -18,7 +18,7 @@ header { position: relative; height: 218px; padding: 0; }
 .marca b:nth-child(3) { position: absolute; left: 60px; top: 100%; margin-top: -10px; background: var(--sol); transform: rotate(-1deg); font-size: 18px; }
 .lugar { position: absolute; right: 14px; bottom: -14px; padding: 3px 9px; background: var(--blanco); color: var(--negro); border: 2px solid var(--negro); font-size: 16px; font-weight: 800; transform: rotate(3deg); }
 nav { display: flex; gap: 8px; padding-block: 36px 8px; }
-nav a { flex: 1; display: grid; justify-items: center; align-content: center; min-height: 64px; border: 3px solid #4a4a4d; color: var(--blanco); text-decoration: none; font-weight: 800; }
+nav a { flex: 1; min-width: 0; font-size: clamp(13px, 3.9vw, 17px); display: grid; justify-items: center; align-content: center; min-height: 64px; border: 3px solid #4a4a4d; color: var(--blanco); text-decoration: none; font-weight: 800; }
 nav a[aria-current] { background: var(--sol); border-color: var(--sol); color: var(--negro); }
 main { padding-block: 18px 130px; display: grid; gap: 24px; }
 h1 { font: 42px/.98 var(--titulo); text-transform: uppercase; letter-spacing: -.045em; color: var(--azul); margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
@@ -75,3 +75,12 @@ button:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
 .rutas li.mejor small::after { content: " · la mejor ahora"; font-weight: 700; }
 .rutas a { color: inherit; }
 .rutas .suave { margin-top: 12px; }
+.opciones button { padding-inline: 4px; }
+.seguir { display: grid; place-items: center; min-height: 56px; margin-top: 18px; border: 3px solid #000; background: var(--negro); color: var(--blanco); font-weight: 800; }
+
+/* El guichet de MoneyGram necesita una altura fija: su marco ocupa todo el espacio. */
+.guichet { width: min(460px, 100vw); height: min(760px, 100dvh); max-width: none; max-height: none; padding: 0; border: 3px solid #000; background: var(--blanco); }
+.guichet[open] { display: grid; grid-template-rows: auto 1fr; }
+.guichet::backdrop { background: rgb(0 0 0 / .75); }
+.guichet button { min-height: 48px; border: 0; border-bottom: 3px solid #000; background: var(--sol); color: var(--negro); font: inherit; font-weight: 800; }
+.guichet div { min-height: 0; }
