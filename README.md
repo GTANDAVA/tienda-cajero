@@ -10,7 +10,7 @@ Con la rampa actual:
 Resultado: con montos pequeños, Doña Marta no puede usar su plata cuando la necesita.
 
 ## La solución
-1. **Llevar la plata a Stellar**: COPm (Celo) → USDC con Uniswap → puente → USDC en Stellar.
+1. **Llevar la plata a Stellar**: COPm (Celo) → dólares digitales → puente → USDC en Stellar. Un buscador invisible elige la ruta que más le deja.
 2. **Pedir en una tienda aliada**: efectivo o mercado, desde $2.000. El saldo queda **guardado** en un contrato Stellar.
 3. El tendero entrega los billetes o el mercado.
 4. Doña Marta toca **"Recibí"** con su huella: el tendero cobra al instante.
@@ -23,9 +23,24 @@ Resultado: con montos pequeños, Doña Marta no puede usar su plata cuando la ne
 - Saldo siempre **en pesos**, sin palabras raras.
 - Nadie guarda su plata: la guarda el contrato.
 
+## El buscador de rutas
+Doña Marta solo ve **"Le llegarían $X"**. Por dentro, la página pide precio a varias rutas al mismo tiempo:
+
+| Paso | Opciones que compara |
+|---|---|
+| Cambiar COPm | Uniswap V4 (a toda hora) o Mento (cierra el fin de semana) |
+| Llegar a Stellar | USDC por Base (rápida) o USDT0 por Arbitrum (tarifa casi fija) |
+
+- Gana la ruta que más pesos deja. Si dos pagan casi igual, gana la más rápida.
+- Si un servicio falla, siguen las demás rutas.
+- **Los precios son reales; el viaje de la plata es simulado.** La página no firma ni envía nada en esas redes.
+- ¿Por qué USDC? Es la moneda que reciben las salidas a pesos en Stellar que revisamos, como MoneyGram y Abroad (Bre-B).
+
+Código: [`cambio.ts`](web/src/cambio.ts), [`puentes.ts`](web/src/puentes.ts), [`rutas.ts`](web/src/rutas.ts).
+
 ## Tecnología
 - Contrato inteligente Soroban (Rust), Stellar testnet. USDC de prueba.
-- En la demo, el paso Celo → Stellar es simulado. Solo datos ficticios.
+- En la demo, el paso Celo → Stellar es simulado, con precios reales. Solo datos ficticios.
 
 ## Desplegado en testnet
 | Qué | Dirección |

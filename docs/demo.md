@@ -10,6 +10,8 @@ Tiene plata, y no la puede usar."
 Pide desde $2.000 y la recibe en minutos, en efectivo o en mercado."
 
 ## 3. En vivo (80 s)
+0. **TuCOP**: elige $10.000 y muestra "Le llegarían…".
+   "Ella ve un solo número. La página buscó la mejor ruta, con precios reales."
 1. **Mamá**: elige $5.000, toca "Pedir" y pone su huella.
    "Su plata queda guardada. Todavía no es del tendero."
 2. **Tendero**: ve el pedido, entrega los billetes y toca "Entregué".
@@ -26,7 +28,8 @@ https://stellar.expert/explorer/testnet/contract/CBGV7TLLCNIUOC7D6CHQBH6IRFOC2DJ
 
 ## 6. Qué es real y qué es simulado (15 s)
 "El contrato y los pagos funcionan hoy en la red de prueba de Stellar.
-El paso desde TuCOP es una simulación, y los nombres son ficticios.
+El paso desde TuCOP usa precios reales, pero el viaje de la plata es una simulación.
+Los nombres son ficticios.
 Lo que sigue: una prueba con una tienda del barrio y con ustedes."
 
 ## Cierre
