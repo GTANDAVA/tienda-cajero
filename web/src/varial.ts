@@ -1,6 +1,6 @@
 // El tendero entra y firma con la extensión Varial.
 import { getAddress, getNetworkDetails, isConnected, requestAccess, signTransaction } from "@stellar/varial-sdk";
-import { Asset, BASE_FEE, Memo, Operation, type Transaction, TransactionBuilder } from "@stellar/stellar-sdk";
+import { Asset, BASE_FEE, type Keypair, Operation, type Transaction, TransactionBuilder } from "@stellar/stellar-sdk";
 import { RED, ajustar, enviar, leer, preparar, servidor } from "./cadena";
 
 let cuenta = "";
@@ -16,10 +16,12 @@ async function enPrueba() {
   if (n.networkPassphrase !== RED) throw new Error("Cambie Varial a la red Test Net y vuelva a intentar.");
 }
 
-async function firmar(tx: Transaction) {
+async function firmar(tx: Transaction, tambien?: Keypair) {
   const r = await signTransaction(tx.toXDR(), { networkPassphrase: RED, address: cuenta });
   revisar(r.error);
-  return enviar(TransactionBuilder.fromXDR(r.signedTxXdr, RED));
+  const firmada = TransactionBuilder.fromXDR(r.signedTxXdr, RED);
+  if (tambien) firmada.sign(tambien);
+  return enviar(firmada);
 }
 
 /** La primera vez, la cuenta debe aceptar la moneda para poder recibirla. Responde cuánto tiene. */
@@ -57,22 +59,20 @@ export async function entrarConVarial(token: string) {
   }
 }
 
-/** Conecta Varial y revisa que haya plata de prueba suficiente. Responde la cuenta. */
-export async function entrarConMoneda(codigo: string, emisor: string, necesita: number) {
+/** Llena la billetera de la mamá. Si es nueva, la misma firma la abre y acepta USDC: pasa todo o nada. */
+export async function fondear(mama: Keypair, nueva: boolean, monto: number, emisor: string) {
   await conectar();
-  const tiene = await aceptarMoneda(codigo, emisor);
-  if (tiene < necesita) throw new Error(`Faltan ${codigo} de prueba: tiene ${tiene} y necesita ${necesita}. Pídalos en faucet.circle.com.`);
-  return cuenta;
-}
-
-/** Envía USDC de prueba. El memo es el número con el que se reconoce el retiro. */
-export async function pagar(destino: string, monto: string, memo: string, emisor: string) {
-  await enPrueba();
-  const tx = new TransactionBuilder(await servidor.getAccount(cuenta), { fee: BASE_FEE, networkPassphrase: RED })
-    .addOperation(Operation.payment({ destination: destino, asset: new Asset("USDC", emisor), amount: monto }))
-    .setTimeout(180);
-  if (memo) tx.addMemo(Memo.id(memo));
-  return firmar(tx.build());
+  const tiene = await aceptarMoneda("USDC", emisor);
+  if (tiene < monto) throw new Error(`Faltan USDC de prueba en Varial: tiene ${tiene} y necesita ${monto.toFixed(2)}.`);
+  const usdc = new Asset("USDC", emisor);
+  const destination = mama.publicKey();
+  const tx = new TransactionBuilder(await servidor.getAccount(cuenta), { fee: BASE_FEE, networkPassphrase: RED });
+  if (nueva) {
+    tx.addOperation(Operation.createAccount({ destination, startingBalance: "2" }));
+    tx.addOperation(Operation.changeTrust({ asset: usdc, source: destination }));
+  }
+  tx.addOperation(Operation.payment({ destination, asset: usdc, amount: monto.toFixed(2) }));
+  return firmar(tx.setTimeout(180).build(), nueva ? mama : undefined);
 }
 
 /** Una acción en el contrato, firmada por la cuenta de la tienda. */

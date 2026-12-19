@@ -3,7 +3,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import type { Connect, Plugin } from "vite";
 
 const PRUEBA = "https://playground.xramps.moneygram.com/api/v1/sessions"; // solo el ambiente de prueba
-const MAXIMO = 20; // sesiones por hora
+const MAXIMO = 100; // sesiones por hora
 
 function responder(res: ServerResponse, estado: number, cuerpo: unknown) {
   res.writeHead(estado, { "Content-Type": "application/json", "Cache-Control": "no-store" });

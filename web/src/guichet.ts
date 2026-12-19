@@ -1,6 +1,6 @@
 // El guichet de prueba de MoneyGram, dentro de una ventana de la página.
 // Recibe USDC de prueba de Circle y entrega un número de referencia de práctica.
-import { entrarConMoneda, pagar } from "./varial";
+import { cerrarBilletera, pagarDesde, prepararBilletera } from "./billetera";
 
 const SDK = "https://playground.xramps.moneygram.com/sdk/index.global.js";
 export const USDC_PRUEBA = "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5";
@@ -13,21 +13,20 @@ declare global {
   }
 }
 
-/** Una mamá de Medellín inventada: ningún dato es de una persona real.
- *  MoneyGram los usa solo la primera vez; después recuerda la cuenta y pide de nuevo el documento. */
+/** Una mamá de Envigado inventada: ningún dato es de una persona real. */
 const FICTICIA = {
   firstName: "Marta",
   lastName: "Prueba",
   dateOfBirth: "1980-01-15",
   email: "marta.prueba@example.com",
   phoneCountryDialCode: "+57",
-  phone: "3000000001",
-  addressLine1: "Calle 1 # 2-3",
-  city: "Medellin",
-  postalCode: "050001",
+  phone: "2145550100",
+  addressLine1: "Calle 32a Sur",
+  city: "Envigado",
+  postalCode: "055422",
   countryCode: "COL",
   idType: "PAS", // pasaporte
-  idNumber: "AB123CD",
+  idNumber: "AY345FE",
   idIssueCountry: "COL",
 };
 
@@ -54,18 +53,20 @@ async function abrirSesion(cuenta: string) {
   return s;
 }
 
-/** Revisa lo que pide MoneyGram antes de mostrarlo en Varial. */
-async function enviarUsdc(c: Cobro) {
+/** Revisa lo que pide MoneyGram antes de pagar: solo la moneda de prueba y el monto que la persona eligió. */
+async function enviarUsdc(mama: Awaited<ReturnType<typeof prepararBilletera>>, usdc: number, c: Cobro) {
   if (c.requiredNetwork !== "testnet" || (c.asset ?? "USDC") !== "USDC" || (c.issuer ?? USDC_PRUEBA) !== USDC_PRUEBA)
     throw new Error("MoneyGram pidió una moneda que no es de prueba.");
+  if (Number(c.amount) !== usdc) throw new Error("MoneyGram pidió otro monto.");
   const memo = String(c.memo ?? "").trim();
   if (memo && !/^\d+$/.test(memo)) throw new Error("El número de control de MoneyGram no es válido.");
-  return pagar(c.to, c.amount, memo, USDC_PRUEBA);
+  return pagarDesde(mama, c.to, c.amount, memo, USDC_PRUEBA);
 }
 
 /** Abre el guichet y responde con el número de referencia, o vacío si la persona lo cierra. */
 export async function retirarEnGuichet(usdc: number): Promise<string> {
-  const cuenta = await entrarConMoneda("USDC", USDC_PRUEBA, usdc);
+  const mama = await prepararBilletera(usdc, USDC_PRUEBA);
+  const cuenta = mama.publicKey();
   const [s] = await Promise.all([abrirSesion(cuenta), cargar()]);
   const ventana = document.createElement("dialog");
   ventana.className = "guichet";
@@ -80,8 +81,11 @@ export async function retirarEnGuichet(usdc: number): Promise<string> {
     wallet: { address: cuenta, chain: "stellar", asset: "USDC", walletType: "non-custodial", displayName: "Tienda-Cajero" },
     transaction: { type: "off-ramp", amount: usdc, destinationCountry: "COL", destinationCurrency: "COP" },
     customer: FICTICIA,
-    onSignTransaction: enviarUsdc,
-    onComplete: (t: { referenceNumber?: string }) => (referencia = t?.referenceNumber ?? ""),
+    onSignTransaction: (c: Cobro) => enviarUsdc(mama, usdc, c),
+    onComplete: (t: { referenceNumber?: string }) => {
+      referencia = t?.referenceNumber ?? "";
+      cerrarBilletera();
+    },
     onClose: () => ventana.close(),
   });
   try {
