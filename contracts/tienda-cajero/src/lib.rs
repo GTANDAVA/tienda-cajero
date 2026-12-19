@@ -90,4 +90,26 @@ impl TiendaCajero {
         env.events().publish((symbol_short!("pedido"), id, clienta), (usdc, cop));
         Ok(id)
     }
+
+    /// La clienta confirma que recibió los pesos: el USDC pasa al tendero.
+    pub fn recibi(env: Env, id: u32) -> Result<(), Error> {
+        let p = get_pedido(&env, id)?;
+        p.clienta.require_auth();
+        if p.estado != Estado::Abierto { return Err(Error::NotOpen); }
+        let tienda = p.tienda.clone();
+        cerrar(&env, id, p, Estado::Entregado, &tienda)?;
+        env.events().publish((symbol_short!("recibi"), id), tienda);
+        Ok(())
+    }
+
+    /// El tendero no puede atender (sin efectivo): la clienta recupera todo al instante.
+    pub fn rechazar(env: Env, id: u32) -> Result<(), Error> {
+        let p = get_pedido(&env, id)?;
+        p.tienda.require_auth();
+        if p.estado != Estado::Abierto { return Err(Error::NotOpen); }
+        let c = p.clienta.clone();
+        cerrar(&env, id, p, Estado::Rechazado, &c)?;
+        env.events().publish((symbol_short!("rechazo"), id), c);
+        Ok(())
+    }
 }
