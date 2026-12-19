@@ -1,0 +1,68 @@
+//! Tienda-Cajero: la tienda del barrio funciona como cajero.
+//! 1. La clienta pide efectivo o mercado por un monto pequeño: su USDC queda BLOQUEADO.
+//! 2. El tendero entrega los pesos (o el mercado).
+//! 3. La clienta toca "Recibí" (huella/passkey): el USDC pasa al tendero.
+//! Si el tendero rechaza, o nadie confirma en el plazo, la clienta recupera su USDC.
+#![no_std]
+use soroban_sdk::{contract, contracterror, contractimpl, contracttype, symbol_short, token, Address, Env, String};
+
+#[contracterror]
+#[derive(Copy, Clone, Debug, Eq, PartialEq)]
+#[repr(u32)]
+pub enum Error {
+    NotInit = 1,
+    BadInput = 2,
+    NotAllied = 3,
+    NoOrder = 4,
+    NotOpen = 5,
+    TooEarly = 6,
+}
+
+#[contracttype]
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum Estado { Abierto, Entregado, Rechazado, Vencido }
+
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Pedido {
+    pub clienta: Address,
+    pub tienda: Address,
+    pub usdc: i128,      // monto bloqueado (7 decimales)
+    pub cop: i128,       // pesos que la tienda entrega (informativo, acordado)
+    pub vence: u64,      // timestamp tras el cual la clienta puede recuperar
+    pub estado: Estado,
+}
+
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Tienda { pub nombre: String, pub activa: bool }
+
+#[contracttype]
+pub enum Key { Admin, Token, Plazo, Count, Tienda(Address), Pedido(u32) }
+
+#[contract]
+pub struct TiendaCajero;
+
+fn get_pedido(env: &Env, id: u32) -> Result<Pedido, Error> {
+    env.storage().persistent().get(&Key::Pedido(id)).ok_or(Error::NoOrder)
+}
+fn token_of(env: &Env) -> Result<token::Client<'_>, Error> {
+    let t: Address = env.storage().instance().get(&Key::Token).ok_or(Error::NotInit)?;
+    Ok(token::Client::new(env, &t))
+}
+fn cerrar(env: &Env, id: u32, mut p: Pedido, estado: Estado, a: &Address) -> Result<(), Error> {
+    token_of(env)?.transfer(&env.current_contract_address(), a, &p.usdc);
+    p.estado = estado;
+    env.storage().persistent().set(&Key::Pedido(id), &p);
+    Ok(())
+}
+
+#[contractimpl]
+impl TiendaCajero {
+    /// admin = líder de la comunidad (aprueba tiendas aliadas); plazo en segundos (p. ej. 900 = 15 min).
+    pub fn __constructor(env: Env, admin: Address, token: Address, plazo: u64) {
+        env.storage().instance().set(&Key::Admin, &admin);
+        env.storage().instance().set(&Key::Token, &token);
+        env.storage().instance().set(&Key::Plazo, &plazo);
+    }
+}
