@@ -1,27 +1,46 @@
 # Tienda-Cajero
 
-**Tu plata de TuCOP, en efectivo o en mercado, en la tienda de tu barrio. Desde $2.000, en minutos.**
+**Su plata de TuCOP, en billetes. Sin palabras raras y sin buscar la mejor ruta.**
+
+*In short: digital Colombian pesos on Celo (COPm) become cash through Stellar. An invisible route finder compares live prices, and MoneyGram pays out the cash. The withdrawal runs on Stellar testnet with MoneyGram's test environment; the Celo leg is simulated with real prices.*
 
 ## El problema
-Doña Marta tiene COPm en su billetera TuCOP (red Celo). Hoy necesita $5.000 para mercar.
-Con la rampa actual:
-- el retiro mínimo es de **$6.000**,
-- y el dinero llega en **24 horas**.
-Resultado: con montos pequeños, Doña Marta no puede usar su plata cuando la necesita.
+Doña Marta tiene su plata en TuCOP (COPm, red Celo) y necesita billetes para mercar.
+- Con la rampa actual, una orden puede tardar **hasta 24 horas**.
+- El retiro mínimo que nos contaron es de **$6.000**.
+- Las rutas para cambiar su plata existen, pero están en otras redes y en otro idioma.
 
 ## La solución
-1. **Llevar la plata a Stellar**: COPm (Celo) → dólares digitales → puente → USDC en Stellar. Un buscador invisible elige la ruta que más le deja.
-2. **Pedir en una tienda aliada**: efectivo o mercado, desde $2.000. El saldo queda **guardado** en un contrato Stellar.
-3. El tendero entrega los billetes o el mercado.
-4. Doña Marta toca **"Recibí"** con su huella: el tendero cobra al instante.
-5. Si la tienda no puede atender, o no atiende en 15 minutos, Doña Marta **recupera su plata** con un toque.
-6. Si el tendero marca **"Entregué"** y ella no responde en 15 minutos, él cobra. Si ella reclama, **decide la comunidad**.
-7. El tendero cambia sus USDC a pesos cuando quiera (anclas en Stellar, Nequi, Bre-B).
+`TuCOP (COPm) → buscador de rutas → USDC en Stellar → MoneyGram → billetes`
+
+1. Doña Marta elige cuánto quiere y ve **cuánto le llegaría, en pesos**.
+2. Toca **Traer mi plata**: la página escoge la ruta que más le deja.
+3. Toca **Retirar en MoneyGram** y recibe un número de referencia.
+4. Con el número y su documento, recoge los billetes en un punto MoneyGram de Colombia.
+
+## ¿Qué funciona hoy?
+| Parte | Estado |
+|---|---|
+| Precios de las rutas | ✅ Reales, consultados en vivo |
+| Viaje de Celo a Stellar | 🟡 Simulado: la página no mueve plata en Celo |
+| Pago de USDC en Stellar | ✅ Real en testnet, con USDC de prueba |
+| Retiro en MoneyGram | ✅ Ambiente de prueba: da una referencia, no billetes |
+| Salida por la tienda del barrio | ✅ Contrato en testnet, fuera del menú |
+
+**Dos retiros de prueba hechos el 19/12/2026**, cada uno de 5,77 USDC → $10.656:
+- Referencia 76717094: [ver el pago](https://stellar.expert/explorer/testnet/tx/334c9ac68c0b068ece58b856f8861b691e9df2f539d6cfdc06cabe7d1cce6d4c)
+- Referencia 86961883: [ver el pago](https://stellar.expert/explorer/testnet/tx/1393b4bf9c24cf5b26542cccb714cda21c1493ee83c18832043e19bc671bd464)
+
+## Límites honestos
+- **Montos muy pequeños**: MoneyGram recibe desde 1 USDC (unos $3.500) y en su ambiente de prueba cobra 3 USDC. Eso es cerca de la mitad de $20.000 y 17 % de $60.000. La tarifa real está por confirmar.
+- **Para esos montos está la tienda**: el contrato guarda la plata desde $2.000 y le paga al tendero cuando ella dice "Recibí".
+- **Montos muy grandes**: hay poca liquidez de COPm. Cambiar 500.000 COPm cuesta cerca de 1,3 %; cambiar 5 millones, cerca de 28 %.
+- **Antes de usar plata real**: acuerdo con MoneyGram, revisión de seguridad y una prueba con la comunidad.
 
 ## Por qué genera confianza
-- Solo tiendas **aprobadas por la comunidad**.
-- Saldo siempre **en pesos**, sin palabras raras.
-- Nadie guarda su plata: la guarda el contrato.
+- El saldo siempre está **en pesos**, y la tarifa se ve antes de aceptar.
+- Si una ruta falla, la página usa otra.
+- En la tienda, nadie guarda su plata: la guarda el contrato.
 
 ## El buscador de rutas
 Doña Marta solo ve **"Le llegarían $X"**. Por dentro, la página pide precio a varias rutas al mismo tiempo:
@@ -46,9 +65,7 @@ En pantalla, Doña Marta sigue dos pasos: **Traer mi plata** y **Retirar en Mone
 - Si el retiro queda a medias, la plata de prueba sigue en esa billetera y el siguiente intento la usa.
 - Sin la clave, o con `?demo`, la pantalla muestra una simulación.
 - El número que entrega es de práctica: **no sirve en un punto real**.
-- **Prueba hecha el 19/12/2026**: 5,77 USDC de prueba → $10.656 listos para retirar, con número de referencia. [Ver el pago en testnet](https://stellar.expert/explorer/testnet/tx/334c9ac68c0b068ece58b856f8861b691e9df2f539d6cfdc06cabe7d1cce6d4c).
-- **Límite honesto**: MoneyGram recibe desde 1 USDC, y en su ambiente de prueba cobra 3 USDC por retiro: cerca de la mitad de $20.000, pero 17 % de $60.000. Para montos pequeños conviene la tienda del barrio.
-- La salida por la tienda sigue en el contrato y en la página (`#mama` y `#tendero`), fuera del menú.
+- La salida por la tienda sigue en la página: `#mama` y `#tendero`.
 - Esta conexión adapta código anterior del mismo autor.
 
 Para probarla, agregue a `web/.env.local` la clave de prueba que entrega MoneyGram. Se queda en el servidor local; nunca llega al navegador ni al repositorio:
