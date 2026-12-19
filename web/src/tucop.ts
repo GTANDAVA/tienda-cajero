@@ -37,7 +37,7 @@ function resumen(b: Busqueda | null | undefined) {
       <ul>${b.rutas.map((r) =>
         `<li${r === b.mejor ? ' class="mejor"' : ""}><span>${r.nombre}</span> <b>${pesos(r.cop)}</b> <small>${minutos(r.minutos)}</small></li>`).join("")}</ul>
       <p class="suave">Precios reales de este momento, con los costos del viaje incluidos.
-        Dólar del día: <a href="https://www.exchangerate-api.com" rel="noreferrer">ExchangeRate-API</a>.</p>
+        <b>Hoy 1 dólar vale unos <a href="https://www.google.com/finance/quote/USD-COP" target="_blank" rel="noreferrer">${pesos(b.dolar)}</a>.</b></p>
     </details>`;
 }
 

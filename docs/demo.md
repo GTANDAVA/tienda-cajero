@@ -17,7 +17,7 @@ Ella solo ve pesos."
    "Este viaje es una simulación; los precios son de verdad."
 3. **Billetes**: elige $20.000, toca "Retirar" y confirma en Varial (una sola vez).
    Si la billetera ya tiene la plata de un ensayo, Varial no aparece.
-4. En la ventana de MoneyGram: "Continuar" dos veces y luego "Retirar 5.77 USDC".
+4. En la ventana de MoneyGram: "Continuar" dos veces y luego "Retirar … USDC" (cerca de 5,82).
    "Aquí sí hay un pago, en la red de prueba de Stellar."
 5. Muestra el número de referencia.
    "Con este número y su documento, recoge los billetes."
@@ -70,5 +70,5 @@ Todos son inventados y normalmente ya están escritos:
 
 ## Antes de empezar
 - [ ] La página abierta, en el mismo navegador del ensayo
-- [ ] Varial en Test Net, con al menos 5,87 USDC de prueba (cada envío de ensayo de $4.000 gasta cerca de 1,16)
+- [ ] Varial en Test Net, con al menos 6 USDC de prueba (cada envío de ensayo de $4.000 gasta cerca de 1,16)
 - [ ] Las capturas y el enlace del pago a la mano

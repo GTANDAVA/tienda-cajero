@@ -3,17 +3,29 @@ import { mento, uniswap } from "./cambio";
 import { type Llegada, porArbitrum, porBase, porLifi } from "./puentes";
 
 export type Ruta = { nombre: string; cop: number; minutos: number };
-export type Busqueda = { mejor: Ruta; rutas: Ruta[]; hora: number };
+export type Busqueda = { mejor: Ruta; rutas: Ruta[]; dolar: number; hora: number };
 
 const VALE = 60_000; // una cotización sirve un minuto
 const guardadas = new Map<number, { hora: number; busca: Promise<Busqueda> }>();
 
-/** Cuántos pesos vale hoy un dólar. */
+// Precio del día, de una base libre (CC0) publicada en dos direcciones.
+const DOLAR = [
+  "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.min.json",
+  "https://latest.currency-api.pages.dev/v1/currencies/usd.min.json",
+];
+
+/** Cuántos pesos vale hoy un dólar. Si una dirección falla, pregunta en la otra. */
 export async function dolarHoy() {
-  const r = await fetch("https://open.er-api.com/v6/latest/USD", { signal: AbortSignal.timeout(8_000) });
-  const cop = Number((await r.json()).rates?.COP);
-  if (!(cop > 0)) throw new Error("Sin precio del dólar.");
-  return cop;
+  for (const url of DOLAR) {
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(5_000) });
+      const cop = Number((await r.json()).usd?.cop);
+      if (r.ok && cop > 0) return cop;
+    } catch {
+      // sigue con la otra dirección
+    }
+  }
+  throw new Error("Sin precio del dólar. Intente de nuevo.");
 }
 
 /** Si dos rutas pagan casi igual (menos de 1 %), gana la más rápida. */
@@ -39,7 +51,7 @@ async function cotizar(monto: number): Promise<Busqueda> {
     .map((l) => ({ nombre: l.nombre, cop: Math.floor(l.usdc * dolar.value), minutos: Math.max(1, Math.ceil(l.segundos / 60)) }))
     .sort((a, b) => b.cop - a.cop);
   if (!rutas.length) throw new Error("Ninguna ruta respondió.");
-  return { mejor: elegir(rutas), rutas, hora: Date.now() };
+  return { mejor: elegir(rutas), rutas, dolar: dolar.value, hora: Date.now() };
 }
 
 /** Busca la mejor ruta para un monto; repite la respuesta mientras siga vigente. */

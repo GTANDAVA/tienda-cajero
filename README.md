@@ -60,6 +60,7 @@ Doña Marta solo ve **"Le llegarían $X"**. Por dentro, la página pide precio a
 
 - Gana la ruta que más pesos deja. Si la diferencia es menor de 1 %, gana la más rápida: casi siempre LI.FI.
 - Si un servicio falla, siguen las demás rutas.
+- El precio del dólar viene de una [base libre](https://github.com/fawazahmed0/exchange-api) que se actualiza cada día.
 - **Los precios son reales; el viaje de la plata es simulado.** La página no firma ni envía nada en esas redes.
 - ¿Por qué USDC? Es la moneda que reciben las salidas a pesos en Stellar que revisamos, como MoneyGram y Abroad (Bre-B).
 
