@@ -65,4 +65,29 @@ impl TiendaCajero {
         env.storage().instance().set(&Key::Token, &token);
         env.storage().instance().set(&Key::Plazo, &plazo);
     }
+
+    /// La comunidad aprueba (o retira) una tienda aliada.
+    pub fn aliar_tienda(env: Env, tienda: Address, nombre: String, activa: bool) -> Result<(), Error> {
+        let admin: Address = env.storage().instance().get(&Key::Admin).ok_or(Error::NotInit)?;
+        admin.require_auth();
+        env.storage().persistent().set(&Key::Tienda(tienda.clone()), &Tienda { nombre, activa });
+        env.events().publish((symbol_short!("aliada"), tienda), activa);
+        Ok(())
+    }
+
+    /// La clienta pide `cop` pesos a la tienda; su USDC queda bloqueado.
+    pub fn pedir(env: Env, clienta: Address, tienda: Address, usdc: i128, cop: i128) -> Result<u32, Error> {
+        clienta.require_auth();
+        if usdc <= 0 || cop <= 0 { return Err(Error::BadInput); }
+        let t: Option<Tienda> = env.storage().persistent().get(&Key::Tienda(tienda.clone()));
+        if !t.map(|t| t.activa).unwrap_or(false) { return Err(Error::NotAllied); }
+        token_of(&env)?.transfer(&clienta, &env.current_contract_address(), &usdc);
+        let plazo: u64 = env.storage().instance().get(&Key::Plazo).unwrap_or(900);
+        let id: u32 = env.storage().instance().get(&Key::Count).unwrap_or(0);
+        env.storage().instance().set(&Key::Count, &(id + 1));
+        let p = Pedido { clienta: clienta.clone(), tienda, usdc, cop, vence: env.ledger().timestamp() + plazo, estado: Estado::Abierto };
+        env.storage().persistent().set(&Key::Pedido(id), &p);
+        env.events().publish((symbol_short!("pedido"), id, clienta), (usdc, cop));
+        Ok(id)
+    }
 }
