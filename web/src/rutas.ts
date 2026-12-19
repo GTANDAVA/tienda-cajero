@@ -1,6 +1,6 @@
 // El buscador: pide precio a todas las rutas al mismo tiempo y se queda con la mejor.
 import { mento, uniswap } from "./cambio";
-import { type Llegada, porArbitrum, porBase } from "./puentes";
+import { type Llegada, porArbitrum, porBase, porLifi } from "./puentes";
 
 export type Ruta = { nombre: string; cop: number; minutos: number };
 export type Busqueda = { mejor: Ruta; rutas: Ruta[]; hora: number };
@@ -16,10 +16,10 @@ export async function dolarHoy() {
   return cop;
 }
 
-/** Si dos rutas pagan casi igual (menos de 0,5 %), gana la más rápida. */
+/** Si dos rutas pagan casi igual (menos de 1 %), gana la más rápida. */
 export function elegir(rutas: Ruta[]) {
   const tope = Math.max(...rutas.map((r) => r.cop));
-  return rutas.filter((r) => r.cop >= tope * 0.995).sort((a, b) => a.minutos - b.minutos || b.cop - a.cop)[0];
+  return rutas.filter((r) => r.cop >= tope * 0.99).sort((a, b) => a.minutos - b.minutos || b.cop - a.cop)[0];
 }
 
 async function cotizar(monto: number): Promise<Busqueda> {
@@ -27,6 +27,7 @@ async function cotizar(monto: number): Promise<Busqueda> {
   const deMento = mento(monto);
   const [dolar, ...pruebas] = await Promise.allSettled([
     dolarHoy(),
+    porLifi(monto),
     deUniswap.then(porBase),
     deUniswap.then(porArbitrum),
     deMento.then(porBase),

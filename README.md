@@ -47,10 +47,11 @@ Doña Marta solo ve **"Le llegarían $X"**. Por dentro, la página pide precio a
 
 | Paso | Opciones que compara |
 |---|---|
-| Cambiar COPm | Uniswap V4 (a toda hora) o Mento (cierra el fin de semana) |
-| Llegar a Stellar | USDC por Base (rápida) o USDT0 por Arbitrum (tarifa casi fija) |
+| **Todo en una operación** (principal) | LI.FI, el motor de Jumper: COPm → USDT → puente → USDC en Stellar |
+| Respaldo: cambiar COPm | Uniswap V4 (a toda hora) o Mento (cierra el fin de semana) |
+| Respaldo: llegar a Stellar | USDC por Base (rápida) o USDT0 por Arbitrum (tarifa casi fija) |
 
-- Gana la ruta que más pesos deja. Si dos pagan casi igual, gana la más rápida.
+- Gana la ruta que más pesos deja. Si la diferencia es menor de 1 %, gana la más rápida: casi siempre LI.FI.
 - Si un servicio falla, siguen las demás rutas.
 - **Los precios son reales; el viaje de la plata es simulado.** La página no firma ni envía nada en esas redes.
 - ¿Por qué USDC? Es la moneda que reciben las salidas a pesos en Stellar que revisamos, como MoneyGram y Abroad (Bre-B).

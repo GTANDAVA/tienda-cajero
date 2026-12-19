@@ -39,6 +39,7 @@ Lo que sigue: hablar con TuCOP y probarlo con ustedes."
 |---|---|
 | ¿Qué es simulado? | El viaje de Celo a Stellar. Los precios son reales. |
 | ¿Los billetes son reales? | No. Es el ambiente de prueba de MoneyGram. |
+| ¿Qué ruta usan? | LI.FI, el motor de Jumper: COPm → USDT en Celo, y un puente directo a USDC en Stellar. Hay dos rutas de respaldo. |
 | ¿Por qué Stellar? | Ahí está USDC y la salida a efectivo de MoneyGram. |
 | ¿Y los montos pequeños? | La tienda del barrio: la plata queda guardada en un contrato. |
 | ¿De quién son los datos? | De nadie: Marta Prueba es inventada. |

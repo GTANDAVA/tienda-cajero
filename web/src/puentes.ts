@@ -1,8 +1,10 @@
 // Precio real de llevar dólares digitales de Celo a Stellar. Son cotizaciones: ninguna plata se mueve.
-import { ARBITRUM, CELO, type Cambio, leer, palabra, USDT } from "./cambio";
+import { ARBITRUM, CELO, COPM, type Cambio, leer, palabra, USDT } from "./cambio";
 
 const USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 const USDC_EMISOR = "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN";
+const USDC_STELLAR = "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75"; // el mismo USDC, visto como contrato
+const STELLAR_LIFI = "1201081091099710"; // así llama LI.FI a la red Stellar
 const USDT0_EMISOR = "GATISXX6BZ6NC7IKQBY37CJD4SOZL3CYZJWXEDG6JVIY4WBS6KXJHN6Q";
 const USDT0_CELO = "0xf10e161027410128e63e75d0200fb6d34b2db243";
 const USDT0_ARBITRUM = "0x14e4a1b13bf7f943c8ff7c51fb60fa964a298d92";
@@ -22,6 +24,22 @@ async function json(url: string, cuerpo?: unknown) {
 
 const suma = (costos: { amountUSD: string }[] = []) => costos.reduce((t, c) => t + Number(c.amountUSD), 0);
 
+/** Una cuenta pública que ya acepta USDC: sirve de destino para cotizar. */
+async function destino(): Promise<string> {
+  return (await json(`${HORIZON}/accounts?asset=USDC:${USDC_EMISOR}&limit=1`))._embedded.records[0].account_id;
+}
+
+/** Directo de Celo a Stellar con LI.FI: cambio y puente en una sola operación. */
+export async function porLifi(monto: number): Promise<Llegada> {
+  const q = new URLSearchParams({
+    fromChain: String(CELO.id), toChain: STELLAR_LIFI, fromToken: COPM, toToken: USDC_STELLAR,
+    fromAmount: String(BigInt(monto) * 10n ** 18n), fromAddress: NADIE, toAddress: await destino(),
+  });
+  const { estimate: e, includedSteps } = await json(`https://li.quest/v1/quote?${q}`);
+  const puente = includedSteps.find((p: { type: string }) => p.type === "cross")?.toolDetails.name ?? "directo";
+  return { nombre: `LI.FI (${puente}) → Stellar`, usdc: Number(e.toAmount) / 1e7 - suma(e.gasCosts), segundos: Number(e.executionDuration) };
+}
+
 /** De Celo a Base, buscando entre varios puentes a la vez. */
 async function hastaBase(token: string, cantidad: bigint) {
   const q = new URLSearchParams({
@@ -34,16 +52,16 @@ async function hastaBase(token: string, cantidad: bigint) {
 
 /** De Base a Stellar con NEAR Intents, en modo de prueba: no crea ningún depósito. */
 async function hastaStellar(usdc: number) {
-  const [monedas, cuentas] = await Promise.all([
+  const [monedas, recipient] = await Promise.all([
     json("https://1click.chaindefuser.com/v0/tokens"),
-    json(`${HORIZON}/accounts?asset=USDC:${USDC_EMISOR}&limit=1`), // una cuenta pública que acepta USDC
+    destino(),
   ]);
   const usdcEn = (red: string) =>
     monedas.find((m: { blockchain: string; symbol: string }) => m.blockchain === red && m.symbol === "USDC").assetId;
   const { quote } = await json("https://1click.chaindefuser.com/v0/quote", {
     dry: true, swapType: "EXACT_INPUT", slippageTolerance: 100,
     originAsset: usdcEn("base"), depositType: "ORIGIN_CHAIN", refundTo: NADIE, refundType: "ORIGIN_CHAIN",
-    destinationAsset: usdcEn("stellar"), recipient: cuentas._embedded.records[0].account_id, recipientType: "DESTINATION_CHAIN",
+    destinationAsset: usdcEn("stellar"), recipient, recipientType: "DESTINATION_CHAIN",
     amount: String(Math.floor(usdc * 1e6)), deadline: new Date(Date.now() + 3_600_000).toISOString(),
   });
   return { usdc: Number(quote.amountOutFormatted), segundos: Number(quote.timeEstimate) };
