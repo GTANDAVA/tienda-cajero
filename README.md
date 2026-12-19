@@ -6,8 +6,8 @@
 
 ## El problema
 Doña Marta tiene su plata en TuCOP (COPm, red Celo) y necesita billetes para mercar.
-- Con la rampa actual, una orden puede tardar **hasta 24 horas**.
-- El retiro mínimo que nos contaron es de **$6.000**.
+- Según el organizador del evento, con la rampa actual una orden puede tardar **hasta 24 horas**.
+- Según la misma fuente, el retiro mínimo es de **$6.000**.
 - Las rutas para cambiar su plata existen, pero están en otras redes y en otro idioma.
 
 ## La solución
@@ -38,11 +38,37 @@ Doña Marta tiene su plata en TuCOP (COPm, red Celo) y necesita billetes para me
 - Al banco de prueba, que lo marcó como completado: [ver el pago](https://stellar.expert/explorer/testnet/tx/fe0d6ba695f99868958725cd051e0789078f30d2f62acada5aa052e07285e276)
 - A la cuenta de demostración tipo Decaf: [ver el pago](https://stellar.expert/explorer/testnet/tx/5ac8401719f5d22211627ae25d95a0f903eee212526713f6d1c5d66cd1100261)
 
-## Límites honestos
-- **Montos muy pequeños**: MoneyGram recibe desde 1 USDC (unos $3.500) y en su ambiente de prueba cobra 3 USDC. Eso es cerca de la mitad de $20.000 y 17 % de $60.000. La tarifa real está por confirmar.
-- **Para esos montos está la tienda**: el contrato guarda la plata desde $2.000 y le paga al tendero cuando ella dice "Recibí".
+## ¿En qué moneda recibe la plata?
+Doña Marta siempre ve pesos. El dólar digital (USDC) es como el camión: lleva el valor de un lado al otro.
+
+| Salida | En la vida real | En esta demo |
+|---|---|---|
+| MoneyGram | Pesos colombianos, en billetes | Pesos calculados por el ambiente de prueba, sin billetes |
+| A mi banco | Pesos en su cuenta, con un aliado colombiano | Dólares ficticios del banco de prueba |
+| A mi Decaf | USDC guardados en la billetera | USDC de prueba, mostrados en pesos |
+| Tarjeta Visa | Paga en pesos y descuenta de sus USDC | Simulado |
+| Nequi desde Decaf | Pesos, desde 10 USDC | Simulado |
+
+## Hipótesis y límites
+Lo que suponemos para esta demo, y lo que falta comprobar:
+
+| Hipótesis | Límite |
+|---|---|
+| La rampa actual tarda hasta 24 horas y pide mínimo $6.000 | Dato del organizador del evento; no lo medimos |
+| TuCOP deja enviar COPm por la ruta que elige la página | No lo hemos hablado con TuCOP ni hecho un envío real |
+| El precio que se muestra es el que se paga | Es una cotización de ese minuto y puede cambiar antes de firmar |
+| El viaje tarda cerca de 1 minuto | Es el tiempo que anuncia LI.FI; no lo medimos |
+| 1 USDC vale 1 dólar, al precio del día | El precio se actualiza una vez al día; MoneyGram y los bancos usan el suyo |
+| MoneyGram cobra 3 USDC | Es la tarifa de su ambiente de prueba; la real está por confirmar |
+| Un aliado entrega pesos en el banco | Falta elegirlo y firmar un acuerdo; el banco de prueba cobró cerca de 10 % |
+| Decaf recibe USDC en Stellar | Lo dice su ayuda; no hay conexión con ellos |
+| Ella puede mostrar un documento | MoneyGram y Decaf lo piden; sin documento no hay retiro |
+
+- **Montos pequeños**: los 3 USDC de prueba son cerca de la mitad de $20.000 y 17 % de $60.000. Para esos montos está la tienda del barrio: el contrato guarda la plata desde $2.000 y le paga al tendero cuando ella dice "Recibí".
 - **Montos muy grandes**: hay poca liquidez de COPm. Cambiar 500.000 COPm cuesta cerca de 1,3 %; cambiar 5 millones, cerca de 28 %.
-- **Antes de usar plata real**: acuerdo con MoneyGram, revisión de seguridad y una prueba con la comunidad.
+- **El dólar sube y baja**: si la plata se queda en USDC, su valor en pesos cambia. Por eso la idea es usarla pronto.
+- **Firma**: en la demo firma Varial, y la billetera de la mamá vive en el navegador. Sirve solo para la red de prueba.
+- **Antes de usar plata real**: acuerdos con los aliados, revisión legal y de seguridad, y una prueba con la comunidad.
 
 ## Por qué genera confianza
 - El saldo siempre está **en pesos**, y la tarifa se ve antes de aceptar.
