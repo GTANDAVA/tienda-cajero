@@ -1,7 +1,7 @@
 // Pantalla del tendero: pedidos por atender y pagos por cobrar.
 import { avisar, icono, limpio, registrar } from "./app";
 import { type Pedido, vivo } from "./caja";
-import { caja } from "./conexion";
+import { caja, enlaceDemo } from "./conexion";
 import { pesos } from "./dinero";
 import { cuenta } from "./pedido";
 
@@ -30,7 +30,8 @@ registrar({
   async pintar() {
     if (!caja.dentro("tendero"))
       return `<h1>Hola, vecino</h1><p>Entre con la cuenta de su tienda para ver los pedidos.</p>
-        <button class="principal" data-accion="entrar">Entrar a mi tienda</button>`;
+        <button class="principal" data-accion="entrar">Entrar a mi tienda</button>
+        ${enlaceDemo("tendero")}`;
     const pedidos = await caja.pedidos("tendero");
     const abiertos = pedidos.filter(vivo).reverse();
     const ganado = pedidos.filter((p) => p.estado === "Entregado").reduce((s, p) => s + p.cop, 0);

@@ -1,7 +1,7 @@
 // Pantalla de la mamá: su saldo en pesos y el pedido en tres toques.
 import { avisar, icono, limpio, registrar } from "./app";
 import { type Tipo, vivo } from "./caja";
-import { caja } from "./conexion";
+import { caja, enlaceDemo } from "./conexion";
 import { pesos } from "./dinero";
 import { accionesPedido, pedidoEnCurso, ultimoCerrado } from "./pedido";
 
@@ -48,7 +48,8 @@ registrar({
     if (!caja.dentro("mama"))
       return `<h1>Hola</h1><p>Su huella es su llave. Nadie más puede mover su plata.</p>
         <button class="principal" data-accion="entrar">${icono("👆")}Entrar con mi huella</button>
-        <button data-accion="crear">Es mi primera vez</button>`;
+        <button data-accion="crear">Es mi primera vez</button>
+        ${enlaceDemo("mama")}`;
     const [saldo, pedidos] = await Promise.all([caja.saldo(), caja.pedidos("mama")]);
     const codigo = saldo === 0 && !pedidos.length ? caja.codigo?.() : "";
     const enCurso = pedidos.filter(vivo).at(-1);
