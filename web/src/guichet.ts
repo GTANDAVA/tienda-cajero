@@ -13,12 +13,22 @@ declare global {
   }
 }
 
-/** Datos ficticios, con el documento de ejemplo de la guía de MoneyGram. Nunca los de una persona real. */
+/** Una mamá de Medellín inventada: ningún dato es de una persona real.
+ *  MoneyGram los usa solo la primera vez; después recuerda la cuenta y pide de nuevo el documento. */
 const FICTICIA = {
-  firstName: "Marta", lastName: "Prueba", dateOfBirth: "1980-01-15", email: "marta.prueba@example.com",
-  phone: "2145550100", phoneCountryDialCode: "+1", addressLine1: "123 Main St", city: "Dallas",
-  postalCode: "75201", countryCode: "USA", countrySubdivisionCode: "US-TX",
-  idType: "DRV", idNumber: "TX12345678", idIssueCountry: "USA", idCountrySubdivisionCode: "US-TX",
+  firstName: "Marta",
+  lastName: "Prueba",
+  dateOfBirth: "1980-01-15",
+  email: "marta.prueba@example.com",
+  phoneCountryDialCode: "+57",
+  phone: "3000000001",
+  addressLine1: "Calle 1 # 2-3",
+  city: "Medellin",
+  postalCode: "050001",
+  countryCode: "COL",
+  idType: "PAS", // pasaporte
+  idNumber: "AB123CD",
+  idIssueCountry: "COL",
 };
 
 function cargar() {
