@@ -1,6 +1,6 @@
 // El tendero entra y firma con la extensión Varial.
 import { getAddress, getNetworkDetails, isConnected, requestAccess, signTransaction } from "@stellar/varial-sdk";
-import { Asset, BASE_FEE, Operation, type Transaction, TransactionBuilder } from "@stellar/stellar-sdk";
+import { Asset, BASE_FEE, Memo, Operation, type Transaction, TransactionBuilder } from "@stellar/stellar-sdk";
 import { RED, ajustar, enviar, leer, preparar, servidor } from "./cadena";
 
 let cuenta = "";
@@ -22,34 +22,57 @@ async function firmar(tx: Transaction) {
   return enviar(TransactionBuilder.fromXDR(r.signedTxXdr, RED));
 }
 
-/** La primera vez, la cuenta de la tienda debe aceptar la moneda para poder recibir pagos. */
-async function aceptarMoneda(token: string) {
-  const [codigo, emisor] = ((await leer<string>(token, "name")) ?? "").split(":");
-  if (!emisor) return; // no es una moneda clásica: no hace falta
+/** La primera vez, la cuenta debe aceptar la moneda para poder recibirla. Responde cuánto tiene. */
+async function aceptarMoneda(codigo: string, emisor: string) {
   const r = await fetch(`https://horizon-testnet.stellar.org/accounts/${cuenta}`);
   if (r.status === 404) throw new Error("Esta cuenta todavía no existe en la red de prueba.");
   if (!r.ok) throw new Error("La red de prueba no responde. Intente de nuevo.");
-  const { balances } = (await r.json()) as { balances: { asset_code?: string; asset_issuer?: string }[] };
-  if (balances.some((b) => b.asset_code === codigo && b.asset_issuer === emisor)) return;
+  const { balances } = (await r.json()) as { balances: { asset_code?: string; asset_issuer?: string; balance: string }[] };
+  const ya = balances.find((b) => b.asset_code === codigo && b.asset_issuer === emisor);
+  if (ya) return Number(ya.balance);
   const tx = new TransactionBuilder(await servidor.getAccount(cuenta), { fee: BASE_FEE, networkPassphrase: RED })
     .addOperation(Operation.changeTrust({ asset: new Asset(codigo, emisor) }))
     .setTimeout(120)
     .build();
   await firmar(tx);
+  return 0;
 }
 
-export async function entrarConVarial(token: string) {
-  if (!(await isConnected()).isConnected) throw new Error("Instale la extensión Varial para entrar a su tienda.");
+async function conectar() {
+  if (!(await isConnected()).isConnected) throw new Error("Instale la extensión Varial para continuar.");
   const r = await requestAccess();
   revisar(r.error);
   await enPrueba();
   cuenta = r.address;
+}
+
+export async function entrarConVarial(token: string) {
+  await conectar();
   try {
-    await aceptarMoneda(token);
+    const [codigo, emisor] = ((await leer<string>(token, "name")) ?? "").split(":");
+    if (emisor) await aceptarMoneda(codigo, emisor); // solo las monedas clásicas lo piden
   } catch (e) {
     cuenta = "";
     throw e;
   }
+}
+
+/** Conecta Varial y revisa que haya plata de prueba suficiente. Responde la cuenta. */
+export async function entrarConMoneda(codigo: string, emisor: string, necesita: number) {
+  await conectar();
+  const tiene = await aceptarMoneda(codigo, emisor);
+  if (tiene < necesita) throw new Error(`Faltan ${codigo} de prueba: tiene ${tiene} y necesita ${necesita}. Pídalos en faucet.circle.com.`);
+  return cuenta;
+}
+
+/** Envía USDC de prueba. El memo es el número con el que se reconoce el retiro. */
+export async function pagar(destino: string, monto: string, memo: string, emisor: string) {
+  await enPrueba();
+  const tx = new TransactionBuilder(await servidor.getAccount(cuenta), { fee: BASE_FEE, networkPassphrase: RED })
+    .addOperation(Operation.payment({ destination: destino, asset: new Asset("USDC", emisor), amount: monto }))
+    .setTimeout(180);
+  if (memo) tx.addMemo(Memo.id(memo));
+  return firmar(tx.build());
 }
 
 /** Una acción en el contrato, firmada por la cuenta de la tienda. */
