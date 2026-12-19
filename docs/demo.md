@@ -1,25 +1,50 @@
 # Guion de la demo (3 minutos)
 
 ## 1. El problema (30 s)
-"Doña Marta tiene su plata en el celular. Hoy necesita $5.000 para mercar.
-Pero el retiro mínimo es de $6.000 y la plata llega en 24 horas.
+"Doña Marta tiene su plata en el celular, en TuCOP. Hoy necesita billetes.
+Pero una orden puede tardar hasta 24 horas.
 Tiene plata, y no la puede usar."
 
 ## 2. La idea (20 s)
-"¿Y si la tienda de su barrio fuera su cajero?
-Pide desde $2.000 y la recibe en minutos, en efectivo o en mercado."
+"Nosotros buscamos el mejor camino por ella.
+Su plata pasa por Stellar y sale en billetes, en un punto MoneyGram.
+Ella solo ve pesos."
 
-## 3. En vivo (80 s)
+## 3. En vivo (90 s)
 1. **TuCOP**: elige $20.000 y muestra "Le llegarían…".
-   "Ella ve un solo número. La página buscó la mejor ruta, con precios reales."
+   "Un solo número. Por dentro, comparamos rutas con precios reales."
 2. Toca "Traer mi plata" y luego "Retirar en MoneyGram".
+   "Este viaje es una simulación; los precios son de verdad."
 3. **Billetes**: elige $20.000, toca "Retirar" y confirma en Varial (una sola vez).
    Si la billetera ya tiene la plata de un ensayo, Varial no aparece.
 4. En la ventana de MoneyGram: "Continuar" dos veces y luego "Retirar 5.77 USDC".
+   "Aquí sí hay un pago, en la red de prueba de Stellar."
 5. Muestra el número de referencia.
-   "Con este número, ella recoge sus billetes en un punto MoneyGram."
+   "Con este número y su documento, recoge los billetes."
 
-### Si MoneyGram pide los datos
+## 4. La prueba (15 s)
+Abrir un retiro ya hecho, referencia 86961883:
+https://stellar.expert/explorer/testnet/tx/1393b4bf9c24cf5b26542cccb714cda21c1493ee83c18832043e19bc671bd464
+
+## 5. Los límites y lo que sigue (25 s)
+"En la prueba, MoneyGram cobra 3 dólares: sirve mejor para montos medianos.
+Para $2.000 o $5.000 ya tenemos un contrato con la tienda del barrio.
+Lo que sigue: hablar con TuCOP y probarlo con ustedes."
+
+## Cierre
+"Su plata, en billetes, sin aprender nada de tecnología."
+
+## Preguntas del jurado
+| Pregunta | Respuesta |
+|---|---|
+| ¿Qué es simulado? | El viaje de Celo a Stellar. Los precios son reales. |
+| ¿Los billetes son reales? | No. Es el ambiente de prueba de MoneyGram. |
+| ¿Por qué Stellar? | Ahí está USDC y la salida a efectivo de MoneyGram. |
+| ¿Y los montos pequeños? | La tienda del barrio: la plata queda guardada en un contrato. |
+| ¿De quién son los datos? | De nadie: Marta Prueba es inventada. |
+| ¿Quién guarda la plata? | En la tienda, el contrato. Nosotros no. |
+
+## Si MoneyGram pide los datos
 Todos son inventados y normalmente ya están escritos:
 
 | Dato | Valor |
@@ -29,32 +54,12 @@ Todos son inventados y normalmente ya están escritos:
 | Teléfono | +57 2145550100 |
 | Dirección | Calle 32a Sur, Envigado, 055422, Colombia |
 
-### Plan B: la tienda del barrio (`#mama` y `#tendero`)
-1. **Mamá**: elige $5.000, toca "Pedir" y pone su huella.
-   "Su plata queda guardada. Todavía no es del tendero."
-2. **Tendero**: ve el pedido, entrega los billetes y toca "Entregué".
-3. **Mamá**: cuenta los billetes y toca "Recibí". El tendero recibe su pago.
-
-## 4. ¿Y si algo sale mal? (20 s)
-- La tienda no tiene efectivo: la plata vuelve a Doña Marta.
-- El tendero dice que entregó y no es verdad: ella toca "Algo salió mal" y decide la comunidad.
-- Ella olvida confirmar: el tendero que entregó cobra a los 15 minutos.
-
-## 5. La prueba (15 s)
-Abrir el contrato en el explorador público: cada pedido y cada pago queda a la vista de todos.
-https://stellar.expert/explorer/testnet/contract/CBGV7TLLCNIUOC7D6CHQBH6IRFOC2DJRLX4QBQPFVXA7WARHYYQHMZDJ
-
-## 6. Qué es real y qué es simulado (15 s)
-"El contrato y los pagos funcionan hoy en la red de prueba de Stellar.
-El paso desde TuCOP usa precios reales, pero el viaje de la plata es una simulación.
-El retiro pasa por el ambiente de prueba de MoneyGram: el pago en Stellar testnet se puede ver, los billetes no salen.
-Los nombres son ficticios.
-Lo que sigue: una prueba con una tienda del barrio y con ustedes."
-
-## Cierre
-"Su plata queda guardada hasta que usted diga Recibí."
+## Si algo falla
+- **MoneyGram no abre**: agregar `?demo` a la dirección; muestra una simulación.
+- **No hay internet**: mostrar las capturas del retiro 86961883.
+- **Preguntan por la tienda**: abrir `#mama` y `#tendero`. Ella pide, el tendero entrega, ella toca "Recibí" y él cobra.
 
 ## Antes de empezar
-- [ ] Varial en Test Net, con USDC de prueba de faucet.circle.com
-- [ ] Un retiro de práctica hecho antes, con su número a la mano
-- [ ] Plan B: agregar `?demo` a la dirección; funciona con datos ficticios
+- [ ] La página abierta, en el mismo navegador del ensayo
+- [ ] Varial en Test Net, con al menos 5,87 USDC de prueba
+- [ ] Las capturas y el enlace del pago a la mano
