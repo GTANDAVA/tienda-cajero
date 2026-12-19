@@ -27,5 +27,35 @@ Resultado: con montos pequeños, Doña Marta no puede usar su plata cuando la ne
 - Contrato inteligente Soroban (Rust), Stellar testnet. USDC de prueba.
 - En la demo, el paso Celo → Stellar es simulado. Solo datos ficticios.
 
+## Desplegado en testnet
+| Qué | Dirección |
+|---|---|
+| Contrato Tienda-Cajero | [`CBGV7TLLCNIUOC7D6CHQBH6IRFOC2DJRLX4QBQPFVXA7WARHYYQHMZDJ`](https://stellar.expert/explorer/testnet/contract/CBGV7TLLCNIUOC7D6CHQBH6IRFOC2DJRLX4QBQPFVXA7WARHYYQHMZDJ) |
+| USDC de prueba (sin valor) | [`CA6BZOXD4WRVTAZL44AMAKUP2MMWW75PXWMUGWBHXAGLH37OSTCIWIG7`](https://stellar.expert/explorer/testnet/contract/CA6BZOXD4WRVTAZL44AMAKUP2MMWW75PXWMUGWBHXAGLH37OSTCIWIG7) |
+| Comunidad: aprueba tiendas y resuelve reclamos | [`GDAXSCBYZMDQUVXUFCAJLAIU23GGGD6HGTP7FNDWH5KITZ5T4Q6MAP4M`](https://stellar.expert/explorer/testnet/account/GDAXSCBYZMDQUVXUFCAJLAIU23GGGD6HGTP7FNDWH5KITZ5T4Q6MAP4M) |
+| Tienda Doña Rosa (ficticia) | [`GALKJONJHE4YKTPIVCXKJYCGURX5CGCKXXAMBI6OO5I2KWDVLHIM2B66`](https://stellar.expert/explorer/testnet/account/GALKJONJHE4YKTPIVCXKJYCGURX5CGCKXXAMBI6OO5I2KWDVLHIM2B66) |
+
+- Despliegue: [ver transacción](https://stellar.expert/explorer/testnet/tx/842e4387d256170df8b76888d944547a8a08b550c493cfa3f9b8a52d8bc77145)
+- Tienda aprobada: [ver transacción](https://stellar.expert/explorer/testnet/tx/119042c8b5bf2fd2dfa46bfceddb95a419293be322a53ddf5aff2a55a8a60c4a)
+- Plazo para atender y para reclamar: 15 minutos.
+
+## Probar la página
+```
+cd web
+npm install
+npm run dev
+```
+Sin configuración funciona como demostración, con datos ficticios. Para usar el contrato, copie `.env.example` a `.env.local` con estas direcciones:
+```
+VITE_CONTRATO=CBGV7TLLCNIUOC7D6CHQBH6IRFOC2DJRLX4QBQPFVXA7WARHYYQHMZDJ
+VITE_TOKEN=CA6BZOXD4WRVTAZL44AMAKUP2MMWW75PXWMUGWBHXAGLH37OSTCIWIG7
+VITE_TIENDA=GALKJONJHE4YKTPIVCXKJYCGURX5CGCKXXAMBI6OO5I2KWDVLHIM2B66
+```
+
+## Pruebas del contrato
+```
+cargo test
+```
+
 ## Licencia
 MIT
