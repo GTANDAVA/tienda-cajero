@@ -55,7 +55,7 @@ registrar({
       ${resumen(precios.get(cop))}
       <ol class="pasos">${PASOS.map((t, i) => `<li data-n="${i + 1}" class="${i < hechos ? "hecho" : ""}">${t}</li>`).join("")}</ol>
       <button class="principal" data-accion="traer">Traer mi plata</button>
-      ${hechos === PASOS.length ? `<a class="seguir" href="#moneygram">Retirar en MoneyGram</a>` : ""}
+      ${hechos === PASOS.length ? `<a class="seguir" href="#pagar">Enviar a mi banco</a><a class="seguir" href="#moneygram">Retirar en MoneyGram</a>` : ""}
     </section>`;
   },
   acciones: {

@@ -4,6 +4,7 @@ import { caja } from "./conexion";
 import "./mama";
 import "./tendero";
 import "./tucop";
+import "./pagar";
 import "./moneygram";
 
 iniciar(caja.cinta);

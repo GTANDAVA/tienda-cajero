@@ -88,7 +88,7 @@ export const cajaDemo: Caja = {
   },
   async retirar(cop) {
     const d = leer();
-    if (cop > d.saldo) throw new Error("No le alcanza el saldo para ese retiro.");
+    if (cop > d.saldo) throw new Error("No le alcanza el saldo. Primero traiga plata de TuCOP.");
     d.saldo -= cop;
     guardar(d);
     return true;

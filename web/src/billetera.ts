@@ -17,17 +17,17 @@ async function saldo(cuenta: string, emisor: string): Promise<number | null> {
 }
 
 /** Si un retiro quedó a medias, usa la misma billetera y no pide la plata dos veces. */
-export async function prepararBilletera(usdc: number, emisor: string): Promise<Keypair> {
-  const guardada = localStorage.getItem(CLAVE);
+export async function prepararBilletera(usdc: number, emisor: string, clave = CLAVE, margen = MARGEN): Promise<Keypair> {
+  const guardada = localStorage.getItem(clave);
   const mama = guardada ? Keypair.fromSecret(guardada) : Keypair.random();
   const tiene = await saldo(mama.publicKey(), emisor);
   if ((tiene ?? 0) >= usdc) return mama;
-  localStorage.setItem(CLAVE, mama.secret()); // antes de enviar: así la plata nunca se pierde
-  await fondear(mama, tiene === null, usdc + MARGEN - (tiene ?? 0), emisor);
+  localStorage.setItem(clave, mama.secret()); // antes de enviar: así la plata nunca se pierde
+  await fondear(mama, tiene === null, usdc + margen - (tiene ?? 0), emisor);
   return mama;
 }
 
-/** Paga a MoneyGram. El memo es el número con el que reconoce el retiro. */
+/** Paga a MoneyGram o al banco. El memo es el número con el que reconocen el retiro. */
 export async function pagarDesde(mama: Keypair, destino: string, monto: string, memo: string, emisor: string) {
   const tx = new TransactionBuilder(await servidor.getAccount(mama.publicKey()), { fee: BASE_FEE, networkPassphrase: RED })
     .addOperation(Operation.payment({ destination: destino, asset: new Asset("USDC", emisor), amount: monto }))
@@ -39,4 +39,4 @@ export async function pagarDesde(mama: Keypair, destino: string, monto: string, 
 }
 
 /** Retiro terminado: el siguiente empieza con una billetera nueva. */
-export const cerrarBilletera = () => localStorage.removeItem(CLAVE);
+export const cerrarBilletera = (clave = CLAVE) => localStorage.removeItem(clave);
