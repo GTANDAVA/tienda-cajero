@@ -41,7 +41,9 @@ Código: [`cambio.ts`](web/src/cambio.ts), [`puentes.ts`](web/src/puentes.ts), [
 ## La salida: billetes en MoneyGram
 En pantalla, Doña Marta sigue dos pasos: **Traer mi plata** y **Retirar en MoneyGram**.
 
-- Con una clave de prueba, se abre el guichet de prueba de MoneyGram: la cuenta firma un pago de USDC de prueba en Stellar testnet.
+- Con una clave de prueba, se abre el guichet de prueba de MoneyGram.
+- La página crea una billetera de prueba para la mamá. Varial la llena con **una sola firma**, y esa billetera paga a MoneyGram en Stellar testnet.
+- Si el retiro queda a medias, la plata de prueba sigue en esa billetera y el siguiente intento la usa.
 - Sin la clave, o con `?demo`, la pantalla muestra una simulación.
 - El número que entrega es de práctica: **no sirve en un punto real**.
 - **Prueba hecha el 19/12/2026**: 5,77 USDC de prueba → $10.656 listos para retirar, con número de referencia. [Ver el pago en testnet](https://stellar.expert/explorer/testnet/tx/334c9ac68c0b068ece58b856f8861b691e9df2f539d6cfdc06cabe7d1cce6d4c).

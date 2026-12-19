@@ -13,8 +13,21 @@ Pide desde $2.000 y la recibe en minutos, en efectivo o en mercado."
 1. **TuCOP**: elige $20.000 y muestra "Le llegarían…".
    "Ella ve un solo número. La página buscó la mejor ruta, con precios reales."
 2. Toca "Traer mi plata" y luego "Retirar en MoneyGram".
-3. **Billetes**: elige el monto, firma y muestra el número de práctica.
+3. **Billetes**: elige $20.000, toca "Retirar" y confirma en Varial (una sola vez).
+   Si la billetera ya tiene la plata de un ensayo, Varial no aparece.
+4. En la ventana de MoneyGram: "Continuar" dos veces y luego "Retirar 5.77 USDC".
+5. Muestra el número de referencia.
    "Con este número, ella recoge sus billetes en un punto MoneyGram."
+
+### Si MoneyGram pide los datos
+Todos son inventados y normalmente ya están escritos:
+
+| Dato | Valor |
+|---|---|
+| Nombre | Marta Prueba, 15/01/1980 |
+| Documento | Pasaporte de Colombia, AY345FE |
+| Teléfono | +57 2145550100 |
+| Dirección | Calle 32a Sur, Envigado, 055422, Colombia |
 
 ### Plan B: la tienda del barrio (`#mama` y `#tendero`)
 1. **Mamá**: elige $5.000, toca "Pedir" y pone su huella.
