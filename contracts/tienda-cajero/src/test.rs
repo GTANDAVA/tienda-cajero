@@ -55,3 +55,30 @@ fn vencido_la_clienta_recupera() {
     assert_eq!(t.usdc.balance(&t.mama), 100_000_000);
     assert_eq!(t.c.pedido(&id).estado, Estado::Vencido);
 }
+
+#[test]
+fn tras_entregue_la_clienta_no_recupera_y_la_tienda_cobra() {
+    let t = setup();
+    let id = t.c.pedir(&t.mama, &t.tienda, &25_000_000, &10_000);
+    assert_eq!(t.c.try_cobrar(&id), Err(Ok(Error::NotOpen))); // aún no marcó "Entregué"
+    t.env.ledger().with_mut(|l| l.timestamp = 899);
+    t.c.entregue(&id);
+    t.env.ledger().with_mut(|l| l.timestamp = 900);
+    assert_eq!(t.c.try_recuperar(&id), Err(Ok(Error::Entregado)));
+    assert_eq!(t.c.try_cobrar(&id), Err(Ok(Error::TooEarly))); // plazo completo desde "Entregué"
+    t.env.ledger().with_mut(|l| l.timestamp = 1_799);
+    t.c.cobrar(&id);
+    assert_eq!(t.usdc.balance(&t.tienda), 25_000_000);
+    assert_eq!(t.c.pedido(&id).estado, Estado::Entregado);
+    assert_eq!(t.c.try_cobrar(&id), Err(Ok(Error::NotOpen)));
+}
+
+#[test]
+fn entregue_fuera_de_plazo_no_bloquea_el_reembolso() {
+    let t = setup();
+    let id = t.c.pedir(&t.mama, &t.tienda, &25_000_000, &10_000);
+    t.env.ledger().with_mut(|l| l.timestamp = 900);
+    assert_eq!(t.c.try_entregue(&id), Err(Ok(Error::TooLate)));
+    t.c.recuperar(&id);
+    assert_eq!(t.usdc.balance(&t.mama), 100_000_000);
+}

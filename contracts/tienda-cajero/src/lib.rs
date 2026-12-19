@@ -2,7 +2,8 @@
 //! 1. La clienta pide efectivo o mercado por un monto pequeño: su USDC queda BLOQUEADO.
 //! 2. El tendero entrega los pesos (o el mercado).
 //! 3. La clienta toca "Recibí" (huella/passkey): el USDC pasa al tendero.
-//! Si el tendero rechaza, o nadie confirma en el plazo, la clienta recupera su USDC.
+//! Si el tendero rechaza, o no atiende en el plazo, la clienta recupera su USDC.
+//! Si el tendero marca "Entregué", se abre un nuevo plazo: sin reclamo de la clienta, el tendero cobra.
 #![no_std]
 use soroban_sdk::{contract, contracterror, contractimpl, contracttype, symbol_short, token, Address, Env, String};
 
@@ -16,6 +17,8 @@ pub enum Error {
     NoOrder = 4,
     NotOpen = 5,
     TooEarly = 6,
+    Entregado = 7,
+    TooLate = 8,
 }
 
 #[contracttype]
@@ -31,6 +34,7 @@ pub struct Pedido {
     pub cop: i128,       // pesos que la tienda entrega (informativo, acordado)
     pub vence: u64,      // timestamp tras el cual la clienta puede recuperar
     pub estado: Estado,
+    pub tienda_ok: bool, // el tendero marcó "Entregué"
 }
 
 #[contracttype]
@@ -85,7 +89,7 @@ impl TiendaCajero {
         let plazo: u64 = env.storage().instance().get(&Key::Plazo).unwrap_or(900);
         let id: u32 = env.storage().instance().get(&Key::Count).unwrap_or(0);
         env.storage().instance().set(&Key::Count, &(id + 1));
-        let p = Pedido { clienta: clienta.clone(), tienda, usdc, cop, vence: env.ledger().timestamp() + plazo, estado: Estado::Abierto };
+        let p = Pedido { clienta: clienta.clone(), tienda, usdc, cop, vence: env.ledger().timestamp() + plazo, estado: Estado::Abierto, tienda_ok: false };
         env.storage().persistent().set(&Key::Pedido(id), &p);
         env.events().publish((symbol_short!("pedido"), id, clienta), (usdc, cop));
         Ok(id)
@@ -113,11 +117,39 @@ impl TiendaCajero {
         Ok(())
     }
 
-    /// Nadie confirmó a tiempo: la clienta recupera su USDC.
+    /// El tendero avisa que entregó: ya no hay reembolso automático y empieza un plazo para reclamar.
+    pub fn entregue(env: Env, id: u32) -> Result<(), Error> {
+        let mut p = get_pedido(&env, id)?;
+        p.tienda.require_auth();
+        if p.estado != Estado::Abierto { return Err(Error::NotOpen); }
+        if p.tienda_ok { return Err(Error::Entregado); }
+        if env.ledger().timestamp() >= p.vence { return Err(Error::TooLate); }
+        let plazo: u64 = env.storage().instance().get(&Key::Plazo).unwrap_or(900);
+        p.tienda_ok = true;
+        p.vence = env.ledger().timestamp() + plazo; // la clienta siempre tiene el plazo completo
+        env.storage().persistent().set(&Key::Pedido(id), &p);
+        env.events().publish((symbol_short!("entrega"), id), p.tienda);
+        Ok(())
+    }
+
+    /// La clienta no confirmó ni reclamó a tiempo: el tendero que entregó cobra.
+    pub fn cobrar(env: Env, id: u32) -> Result<(), Error> {
+        let p = get_pedido(&env, id)?;
+        p.tienda.require_auth();
+        if p.estado != Estado::Abierto || !p.tienda_ok { return Err(Error::NotOpen); }
+        if env.ledger().timestamp() < p.vence { return Err(Error::TooEarly); }
+        let tienda = p.tienda.clone();
+        cerrar(&env, id, p, Estado::Entregado, &tienda)?;
+        env.events().publish((symbol_short!("cobro"), id), tienda);
+        Ok(())
+    }
+
+    /// La tienda no atendió a tiempo: la clienta recupera su USDC.
     pub fn recuperar(env: Env, id: u32) -> Result<(), Error> {
         let p = get_pedido(&env, id)?;
         p.clienta.require_auth();
         if p.estado != Estado::Abierto { return Err(Error::NotOpen); }
+        if p.tienda_ok { return Err(Error::Entregado); }
         if env.ledger().timestamp() < p.vence { return Err(Error::TooEarly); }
         let c = p.clienta.clone();
         cerrar(&env, id, p, Estado::Vencido, &c)?;
