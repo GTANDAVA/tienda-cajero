@@ -82,3 +82,46 @@ fn entregue_fuera_de_plazo_no_bloquea_el_reembolso() {
     t.c.recuperar(&id);
     assert_eq!(t.usdc.balance(&t.mama), 100_000_000);
 }
+
+#[test]
+fn comunidad_resuelve_la_disputa_para_cada_parte() {
+    let t = setup();
+    let a = t.c.pedir(&t.mama, &t.tienda, &25_000_000, &10_000);
+    let b = t.c.pedir(&t.mama, &t.tienda, &15_000_000, &6_000);
+    assert_eq!(t.c.try_disputar(&a), Err(Ok(Error::NotOpen))); // la tienda aún no marcó "Entregué"
+    for id in [a, b] {
+        t.c.entregue(&id);
+        assert_eq!(t.c.try_resolver(&id, &true), Err(Ok(Error::NotOpen)));
+        t.c.disputar(&id);
+    }
+    t.env.ledger().with_mut(|l| l.timestamp = 900);
+    assert_eq!(t.c.try_cobrar(&a), Err(Ok(Error::NotOpen))); // en disputa no se cobra
+    t.c.resolver(&a, &true);
+    t.c.resolver(&b, &false);
+    assert_eq!(t.usdc.balance(&t.tienda), 25_000_000);
+    assert_eq!(t.usdc.balance(&t.mama), 75_000_000);
+    assert_eq!(t.usdc.balance(&t.c.address), 0);
+    assert_eq!(t.c.try_resolver(&a, &false), Err(Ok(Error::NotOpen)));
+}
+
+#[test]
+fn disputa_fuera_de_plazo_rechazada() {
+    let t = setup();
+    let id = t.c.pedir(&t.mama, &t.tienda, &25_000_000, &10_000);
+    t.c.entregue(&id);
+    t.env.ledger().with_mut(|l| l.timestamp = 900);
+    assert_eq!(t.c.try_disputar(&id), Err(Ok(Error::TooLate)));
+}
+
+#[test]
+fn cada_accion_exige_la_firma_correcta() {
+    let t = setup();
+    let id = t.c.pedir(&t.mama, &t.tienda, &25_000_000, &10_000);
+    t.c.entregue(&id);
+    assert_eq!(t.env.auths()[0].0, t.tienda);
+    t.c.disputar(&id);
+    assert_eq!(t.env.auths()[0].0, t.mama);
+    t.env.set_auths(&[]); // sin firmas, nadie decide
+    assert!(t.c.try_resolver(&id, &true).is_err());
+    assert_eq!(t.c.pedido(&id).estado, Estado::Disputa);
+}

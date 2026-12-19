@@ -4,6 +4,7 @@
 //! 3. La clienta toca "Recibí" (huella/passkey): el USDC pasa al tendero.
 //! Si el tendero rechaza, o no atiende en el plazo, la clienta recupera su USDC.
 //! Si el tendero marca "Entregué", se abre un nuevo plazo: sin reclamo de la clienta, el tendero cobra.
+//! Si la clienta reclama, la comunidad decide quién recibe el USDC.
 #![no_std]
 use soroban_sdk::{contract, contracterror, contractimpl, contracttype, symbol_short, token, Address, Env, String};
 
@@ -23,7 +24,7 @@ pub enum Error {
 
 #[contracttype]
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-pub enum Estado { Abierto, Entregado, Rechazado, Vencido }
+pub enum Estado { Abierto, Entregado, Rechazado, Vencido, Disputa }
 
 #[contracttype]
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -141,6 +142,34 @@ impl TiendaCajero {
         let tienda = p.tienda.clone();
         cerrar(&env, id, p, Estado::Entregado, &tienda)?;
         env.events().publish((symbol_short!("cobro"), id), tienda);
+        Ok(())
+    }
+
+    /// "Algo salió mal": la clienta reclama dentro del plazo y el saldo queda en pausa.
+    pub fn disputar(env: Env, id: u32) -> Result<(), Error> {
+        let mut p = get_pedido(&env, id)?;
+        p.clienta.require_auth();
+        if p.estado != Estado::Abierto || !p.tienda_ok { return Err(Error::NotOpen); }
+        if env.ledger().timestamp() >= p.vence { return Err(Error::TooLate); }
+        p.estado = Estado::Disputa;
+        env.storage().persistent().set(&Key::Pedido(id), &p);
+        env.events().publish((symbol_short!("disputa"), id), p.clienta);
+        Ok(())
+    }
+
+    /// La comunidad (admin) escucha a las dos partes y decide quién recibe el USDC.
+    pub fn resolver(env: Env, id: u32, a_tienda: bool) -> Result<(), Error> {
+        let admin: Address = env.storage().instance().get(&Key::Admin).ok_or(Error::NotInit)?;
+        admin.require_auth();
+        let p = get_pedido(&env, id)?;
+        if p.estado != Estado::Disputa { return Err(Error::NotOpen); }
+        let (estado, destino) = if a_tienda {
+            (Estado::Entregado, p.tienda.clone())
+        } else {
+            (Estado::Rechazado, p.clienta.clone())
+        };
+        cerrar(&env, id, p, estado, &destino)?;
+        env.events().publish((symbol_short!("resuelto"), id), destino);
         Ok(())
     }
 
