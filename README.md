@@ -1,8 +1,13 @@
-# Tienda-Cajero
+# Mano a Mano
 
 **Su plata de TuCOP, en billetes. Sin palabras raras y sin buscar la mejor ruta.**
 
 *In short: digital Colombian pesos on Celo (COPm) become cash through Stellar. An invisible route finder compares live prices, and MoneyGram pays out the cash. The withdrawal runs on Stellar testnet with MoneyGram's test environment; the Celo leg is simulated with real prices.*
+
+## ¿Por qué Mano a Mano?
+- La plata sale del celular y llega a la mano de Doña Marta, en pesos.
+- El proyecto empezó como Tienda-Cajero, con la tienda del barrio como cajero.
+- Hoy la salida principal es MoneyGram. El contrato de la tienda sigue en testnet con su nombre de origen.
 
 ## El problema
 Doña Marta tiene su plata en TuCOP (COPm, red Celo) y necesita billetes para mercar.
@@ -132,7 +137,7 @@ Código: [`ancla.ts`](web/src/ancla.ts), [`pagar.ts`](web/src/pagar.ts).
 ## Desplegado en testnet
 | Qué | Dirección |
 |---|---|
-| Contrato Tienda-Cajero | [`CBGV7TLLCNIUOC7D6CHQBH6IRFOC2DJRLX4QBQPFVXA7WARHYYQHMZDJ`](https://stellar.expert/explorer/testnet/contract/CBGV7TLLCNIUOC7D6CHQBH6IRFOC2DJRLX4QBQPFVXA7WARHYYQHMZDJ) |
+| Contrato de la tienda (Tienda-Cajero) | [`CBGV7TLLCNIUOC7D6CHQBH6IRFOC2DJRLX4QBQPFVXA7WARHYYQHMZDJ`](https://stellar.expert/explorer/testnet/contract/CBGV7TLLCNIUOC7D6CHQBH6IRFOC2DJRLX4QBQPFVXA7WARHYYQHMZDJ) |
 | USDC de prueba (sin valor) | [`CA6BZOXD4WRVTAZL44AMAKUP2MMWW75PXWMUGWBHXAGLH37OSTCIWIG7`](https://stellar.expert/explorer/testnet/contract/CA6BZOXD4WRVTAZL44AMAKUP2MMWW75PXWMUGWBHXAGLH37OSTCIWIG7) |
 | Comunidad: aprueba tiendas y resuelve reclamos | [`GDAXSCBYZMDQUVXUFCAJLAIU23GGGD6HGTP7FNDWH5KITZ5T4Q6MAP4M`](https://stellar.expert/explorer/testnet/account/GDAXSCBYZMDQUVXUFCAJLAIU23GGGD6HGTP7FNDWH5KITZ5T4Q6MAP4M) |
 | Tienda Doña Rosa (ficticia) | [`GALKJONJHE4YKTPIVCXKJYCGURX5CGCKXXAMBI6OO5I2KWDVLHIM2B66`](https://stellar.expert/explorer/testnet/account/GALKJONJHE4YKTPIVCXKJYCGURX5CGCKXXAMBI6OO5I2KWDVLHIM2B66) |

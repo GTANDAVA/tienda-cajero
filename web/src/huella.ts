@@ -42,7 +42,7 @@ async function conHuella<T>(paso: () => Promise<T>): Promise<T> {
 export async function crearCuenta() {
   await pagador();
   const nueva = await conHuella(() =>
-    kit.createWallet("Tienda-Cajero", "Mi cuenta Tienda-Cajero", {
+    kit.createWallet("Mano a Mano", "Mi cuenta Mano a Mano", {
       authenticatorSelection: { residentKey: "required", userVerification: "required" },
     }),
   );

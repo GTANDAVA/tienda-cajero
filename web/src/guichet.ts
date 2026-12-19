@@ -78,7 +78,7 @@ export async function retirarEnGuichet(usdc: number): Promise<string> {
     sessionToken: s.sesion,
     widgetUrl: s.direccion,
     mode: "off-ramp",
-    wallet: { address: cuenta, chain: "stellar", asset: "USDC", walletType: "non-custodial", displayName: "Tienda-Cajero" },
+    wallet: { address: cuenta, chain: "stellar", asset: "USDC", walletType: "non-custodial", displayName: "Mano a Mano" },
     transaction: { type: "off-ramp", amount: usdc, destinationCountry: "COL", destinationCurrency: "COP" },
     customer: FICTICIA,
     onSignTransaction: (c: Cobro) => enviarUsdc(mama, usdc, c),

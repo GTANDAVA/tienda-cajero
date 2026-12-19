@@ -6,7 +6,8 @@ Pero una orden puede tardar hasta 24 horas.
 Tiene plata, y no la puede usar."
 
 ## 2. La idea (20 s)
-"Nosotros buscamos el mejor camino por ella.
+"Se llama Mano a Mano: del celular a la mano.
+Nosotros buscamos el mejor camino por ella.
 Su plata pasa por Stellar y sale en billetes, en un punto MoneyGram.
 Ella solo ve pesos."
 
