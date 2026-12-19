@@ -76,6 +76,8 @@ button:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
 .rutas a { color: inherit; }
 .rutas .suave { margin-top: 12px; }
 .opciones button { padding-inline: 4px; }
+.simulado { display: grid; gap: 16px; padding-top: 18px; border-top: 3px dashed #000; }
+.simulado h2 { margin: 0; }
 .ficha { margin: 0; padding: 0; list-style: none; }
 .ficha li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 2px solid #000; }
 .plastico { display: grid; gap: 14px; padding: 18px; background: var(--azul); border: 3px solid #000; border-radius: 16px; font-weight: 800; }

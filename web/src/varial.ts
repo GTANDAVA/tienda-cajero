@@ -60,10 +60,12 @@ export async function entrarConVarial(token: string) {
 }
 
 /** Llena la billetera de la mamá. Si es nueva, la misma firma la abre y acepta USDC: pasa todo o nada. */
-export async function fondear(mama: Keypair, nueva: boolean, monto: number, emisor: string) {
+export async function fondear(mama: Keypair, nueva: boolean, monto: number, emisor: string, reserva = 0) {
   await conectar();
   const tiene = await aceptarMoneda("USDC", emisor);
   if (tiene < monto) throw new Error(`Faltan USDC de prueba en Varial: tiene ${tiene} y necesita ${monto.toFixed(2)}.`);
+  if (tiene - monto < reserva)
+    throw new Error(`Varial tiene ${tiene} USDC y ${reserva} están guardados para el retiro en MoneyGram.`);
   const usdc = new Asset("USDC", emisor);
   const destination = mama.publicKey();
   const tx = new TransactionBuilder(await servidor.getAccount(cuenta), { fee: BASE_FEE, networkPassphrase: RED });
