@@ -10,8 +10,13 @@ Tiene plata, y no la puede usar."
 Pide desde $2.000 y la recibe en minutos, en efectivo o en mercado."
 
 ## 3. En vivo (80 s)
-0. **TuCOP**: elige $10.000 y muestra "Le llegarían…".
+1. **TuCOP**: elige $20.000 y muestra "Le llegarían…".
    "Ella ve un solo número. La página buscó la mejor ruta, con precios reales."
+2. Toca "Traer mi plata" y luego "Retirar en MoneyGram".
+3. **Billetes**: elige el monto, firma y muestra el número de práctica.
+   "Con este número, ella recoge sus billetes en un punto MoneyGram."
+
+### Plan B: la tienda del barrio (`#mama` y `#tendero`)
 1. **Mamá**: elige $5.000, toca "Pedir" y pone su huella.
    "Su plata queda guardada. Todavía no es del tendero."
 2. **Tendero**: ve el pedido, entrega los billetes y toca "Entregué".
@@ -29,6 +34,7 @@ https://stellar.expert/explorer/testnet/contract/CBGV7TLLCNIUOC7D6CHQBH6IRFOC2DJ
 ## 6. Qué es real y qué es simulado (15 s)
 "El contrato y los pagos funcionan hoy en la red de prueba de Stellar.
 El paso desde TuCOP usa precios reales, pero el viaje de la plata es una simulación.
+El retiro pasa por el ambiente de prueba de MoneyGram: el pago en Stellar testnet se puede ver, los billetes no salen.
 Los nombres son ficticios.
 Lo que sigue: una prueba con una tienda del barrio y con ustedes."
 
@@ -36,7 +42,6 @@ Lo que sigue: una prueba con una tienda del barrio y con ustedes."
 "Su plata queda guardada hasta que usted diga Recibí."
 
 ## Antes de empezar
-- [ ] Varial en Test Net, con la cuenta de la tienda
-- [ ] Saldo de prueba en la cuenta de la mamá
-- [ ] Dos pestañas abiertas: Mamá y Tendero
+- [ ] Varial en Test Net, con USDC de prueba de faucet.circle.com
+- [ ] Un retiro de práctica hecho antes, con su número a la mano
 - [ ] Plan B: agregar `?demo` a la dirección; funciona con datos ficticios

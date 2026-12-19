@@ -38,6 +38,22 @@ Doña Marta solo ve **"Le llegarían $X"**. Por dentro, la página pide precio a
 
 Código: [`cambio.ts`](web/src/cambio.ts), [`puentes.ts`](web/src/puentes.ts), [`rutas.ts`](web/src/rutas.ts).
 
+## La salida: billetes en MoneyGram
+En pantalla, Doña Marta sigue dos pasos: **Traer mi plata** y **Retirar en MoneyGram**.
+
+- Con una clave de prueba, se abre el guichet de prueba de MoneyGram: la cuenta firma un pago de USDC de prueba en Stellar testnet.
+- Sin la clave, o con `?demo`, la pantalla muestra una simulación.
+- El número que entrega es de práctica: **no sirve en un punto real**.
+- **Prueba hecha el 19/12/2026**: 5,77 USDC de prueba → $10.656 listos para retirar, con número de referencia. [Ver el pago en testnet](https://stellar.expert/explorer/testnet/tx/334c9ac68c0b068ece58b856f8861b691e9df2f539d6cfdc06cabe7d1cce6d4c).
+- **Límite honesto**: MoneyGram recibe desde 1 USDC, y en su ambiente de prueba cobra 3 USDC por retiro: cerca de la mitad de $20.000, pero 17 % de $60.000. Para montos pequeños conviene la tienda del barrio.
+- La salida por la tienda sigue en el contrato y en la página (`#mama` y `#tendero`), fuera del menú.
+- Esta conexión adapta código anterior del mismo autor.
+
+Para probarla, agregue a `web/.env.local` la clave de prueba que entrega MoneyGram. Se queda en el servidor local; nunca llega al navegador ni al repositorio:
+```
+MONEYGRAM_SK=
+```
+
 ## Tecnología
 - Contrato inteligente Soroban (Rust), Stellar testnet. USDC de prueba.
 - En la demo, el paso Celo → Stellar es simulado, con precios reales. Solo datos ficticios.
