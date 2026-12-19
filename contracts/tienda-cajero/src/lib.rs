@@ -112,4 +112,22 @@ impl TiendaCajero {
         env.events().publish((symbol_short!("rechazo"), id), c);
         Ok(())
     }
+
+    /// Nadie confirmó a tiempo: la clienta recupera su USDC.
+    pub fn recuperar(env: Env, id: u32) -> Result<(), Error> {
+        let p = get_pedido(&env, id)?;
+        p.clienta.require_auth();
+        if p.estado != Estado::Abierto { return Err(Error::NotOpen); }
+        if env.ledger().timestamp() < p.vence { return Err(Error::TooEarly); }
+        let c = p.clienta.clone();
+        cerrar(&env, id, p, Estado::Vencido, &c)?;
+        env.events().publish((symbol_short!("vencido"), id), c);
+        Ok(())
+    }
+
+    pub fn pedido(env: Env, id: u32) -> Result<Pedido, Error> { get_pedido(&env, id) }
+    pub fn tienda(env: Env, tienda: Address) -> Option<Tienda> { env.storage().persistent().get(&Key::Tienda(tienda)) }
 }
+
+#[cfg(test)]
+mod test;
