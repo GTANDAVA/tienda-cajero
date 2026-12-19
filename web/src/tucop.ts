@@ -1,19 +1,25 @@
-// Traer plata de la billetera TuCOP. Este paso es una simulación: ninguna red se toca.
-import { avisar, icono, registrar } from "./app";
+// Traer plata de la billetera TuCOP. Los precios son reales; el viaje de la plata es una simulación.
+import { avisar, icono, refrescar, registrar } from "./app";
 import { caja } from "./conexion";
-import { pesos, TASA_DEMO } from "./dinero";
+import { pesos } from "./dinero";
+import { type Busqueda, buscar } from "./rutas";
 
 const MONTOS = [5_000, 10_000, 20_000];
-const PASOS = [
-  "Sus pesos digitales (COPm) salen de TuCOP, en la red Celo.",
-  "Se cambian a dólares digitales (USDC).",
-  "Cruzan el puente hacia la red Stellar.",
-  "Llegan a su saldo en Tienda-Cajero.",
-];
+const PASOS = ["Su plata sale de TuCOP.", "Viaja por la mejor ruta.", "Llega a su saldo."];
 let cop = 10_000;
 let hechos = 0;
 
+/** Lo último que respondió el buscador para cada monto; null es "sin precios ahora". */
+const precios = new Map<number, Busqueda | null>();
+
 const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const minutos = (n: number) => `${n} ${n === 1 ? "minuto" : "minutos"}`;
+
+/** Pregunta los precios sin hacer esperar a la pantalla. */
+async function consultar(monto: number) {
+  precios.set(monto, await buscar(monto).catch(() => null));
+  if (location.hash === "#tucop") await refrescar();
+}
 
 /** Marca un paso sin repintar toda la pantalla. */
 function marcar(n: number) {
@@ -21,31 +27,53 @@ function marcar(n: number) {
   document.querySelectorAll(".pasos li").forEach((li, i) => li.classList.toggle("hecho", i < n));
 }
 
+function resumen(b: Busqueda | null | undefined) {
+  if (b === undefined) return `<p class="llega" role="status">Buscando la mejor ruta…</p>`;
+  if (b === null) return `<p class="llega" role="status">Sin precios en este momento. Puede ver la simulación.</p>`;
+  return `
+    <p class="llega" role="status">Le llegarían <b>${pesos(b.mejor.cop)}</b> en unos ${minutos(b.mejor.minutos)}</p>
+    <details class="rutas">
+      <summary>Ver cómo viaja</summary>
+      <ul>${b.rutas.map((r) =>
+        `<li${r === b.mejor ? ' class="mejor"' : ""}><span>${r.nombre}</span> <b>${pesos(r.cop)}</b> <small>${minutos(r.minutos)}</small></li>`).join("")}</ul>
+      <p class="suave">Precios reales de este momento, con los costos del viaje incluidos.
+        Dólar del día: <a href="https://www.exchangerate-api.com" rel="noreferrer">ExchangeRate-API</a>.</p>
+    </details>`;
+}
+
 registrar({
   ruta: "tucop",
   nombre: icono("📲") + "TuCOP",
-  pintar: async () => `
+  pintar: async () => {
+    if (!precios.has(cop)) void consultar(cop);
+    return `
     <h1>Traer mi plata de TuCOP</h1>
-    <p class="suave"><b>Simulación.</b> Tasa de demo: 1 USDC = ${pesos(TASA_DEMO)}.</p>
+    <p class="suave">Buscamos por usted la ruta que más le deja. <b>El viaje de la plata es una simulación.</b></p>
     <section class="tarjeta">
       <div class="opciones">${MONTOS.map((m) =>
         `<button data-accion="monto" data-valor="${m}" aria-pressed="${m === cop}">${pesos(m)}</button>`).join("")}</div>
+      ${resumen(precios.get(cop))}
       <ol class="pasos">${PASOS.map((t, i) => `<li data-n="${i + 1}" class="${i < hechos ? "hecho" : ""}">${t}</li>`).join("")}</ol>
-      <button class="principal" data-accion="traer">Traer ${pesos(cop)}</button>
-    </section>`,
+      <button class="principal" data-accion="traer">Traer mi plata</button>
+    </section>`;
+  },
   acciones: {
     monto(v) {
       cop = Number(v);
       hechos = 0;
+      void consultar(cop); // si el precio sigue vigente, responde de una vez
     },
     async traer() {
       marcar(0);
+      const [busqueda] = await Promise.all([buscar(cop).catch(() => null), espera(700)]);
+      precios.set(cop, busqueda);
+      const llega = busqueda?.mejor.cop ?? cop;
       for (let i = 1; i <= PASOS.length; i++) {
-        await espera(700);
         marcar(i);
+        await espera(700);
       }
-      const llego = await caja.traer(cop);
-      avisar(llego ? `Listo, ${pesos(cop)} más en su saldo.` : "Simulación terminada. Su saldo no cambió.");
+      const llego = await caja.traer(llega);
+      avisar(llego ? `Listo, ${pesos(llega)} más en su saldo.` : "Simulación terminada. Su saldo no cambió.");
     },
   },
 });
