@@ -17,6 +17,9 @@ const actual = () => pantallas.find((p) => `#${p.ruta}` === location.hash) ?? pa
 /** Los nombres pueden venir de afuera: nunca se pintan como HTML. */
 export const limpio = (t: string) => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
+/** Dibujo al lado de la palabra; los lectores de pantalla solo leen la palabra. */
+export const icono = (dibujo: string) => `<span class="icono" aria-hidden="true">${dibujo}</span> `;
+
 let reloj = 0;
 export function avisar(texto: string) {
   $("aviso").textContent = texto;

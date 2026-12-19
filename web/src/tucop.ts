@@ -1,5 +1,5 @@
 // Traer plata de la billetera TuCOP. Este paso es una simulación: ninguna red se toca.
-import { avisar, registrar } from "./app";
+import { avisar, icono, registrar } from "./app";
 import { caja } from "./conexion";
 import { pesos, TASA_DEMO } from "./dinero";
 
@@ -23,7 +23,7 @@ function marcar(n: number) {
 
 registrar({
   ruta: "tucop",
-  nombre: "TuCOP",
+  nombre: icono("📲") + "TuCOP",
   pintar: async () => `
     <h1>Traer mi plata de TuCOP</h1>
     <p class="suave"><b>Simulación.</b> Tasa de demo: 1 USDC = ${pesos(TASA_DEMO)}.</p>
