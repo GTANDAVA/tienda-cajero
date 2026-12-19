@@ -12,9 +12,10 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@500;700;800&display=swap" />
   </head>
   <body>
-    <div class="lado" aria-hidden="true"><p>Medellín · Tienda-Cajero · Medellín · Tienda-Cajero · </p></div>
     <div class="lado derecho" aria-hidden="true"><p>Medellín · Tienda-Cajero · Medellín · Tienda-Cajero · </p></div>
+    <div class="frente">
     <header>
+      <div class="marco">
       <svg class="paisaje" viewBox="0 0 480 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
         <defs>
           <pattern id="casas" width="34" height="26" patternUnits="userSpaceOnUse" patternTransform="skewY(14)">
@@ -37,11 +38,13 @@
         <use href="#flor" transform="translate(392 70) scale(1.15)" /><use href="#flor" transform="translate(442 136) scale(0.95)" /><use href="#flor" transform="translate(346 144) scale(0.85)" />
         <path fill="#e5392b" d="M300 20h9v9h-9zM318 29h9v9h-9zM18 92h9v9h-9z" /><path fill="#3fb6b0" d="M309 29h9v9h-9zM27 83h9v9h-9z" /><path fill="#2f4fe0" d="M327 20h9v9h-9zM36 92h9v9h-9z" />
       </svg>
+      </div>
       <a class="marca" href="#tucop"><b>Tienda</b><b>Cajero</b><b>para las Amapolas</b></a>
       <span class="lugar">Medellín</span>
     </header>
     <nav id="menu" aria-label="Pantallas"></nav>
     <p id="cinta" class="cinta" hidden></p>
+    </div>
     <main id="pantalla" aria-live="polite"></main>
     <p id="aviso" class="aviso" role="status" hidden></p>
     <script type="module" src="/src/main.ts"></script>
