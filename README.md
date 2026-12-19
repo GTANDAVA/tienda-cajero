@@ -11,7 +11,7 @@ Doña Marta tiene su plata en TuCOP (COPm, red Celo) y necesita billetes para me
 - Las rutas para cambiar su plata existen, pero están en otras redes y en otro idioma.
 
 ## La solución
-`TuCOP (COPm) → buscador de rutas → USDC en Stellar → billetes, banco o tarjeta`
+`TuCOP (COPm) → buscador de rutas → USDC en Stellar → billetes, banco o Decaf`
 
 1. Doña Marta elige cuánto quiere y ve **cuánto le llegaría, en pesos**.
 2. Toca **Traer mi plata**: la página escoge la ruta que más le deja.
@@ -25,13 +25,18 @@ Doña Marta tiene su plata en TuCOP (COPm, red Celo) y necesita billetes para me
 | Viaje de Celo a Stellar | 🟡 Simulado: la página no mueve plata en Celo |
 | Pago de USDC en Stellar | ✅ Real en testnet, con USDC de prueba |
 | Retiro en MoneyGram | ✅ Ambiente de prueba: da una referencia, no billetes |
-| Transferencia a un banco | 🟡 Conectada al ancla de prueba de Stellar; el banco es ficticio |
-| Tarjeta virtual | 🟡 Simulada: muestra cómo sería |
+| Transferencia a un banco | ✅ Real en testnet, con el ancla de prueba de Stellar; el banco es ficticio |
+| Enviar a mi Decaf | ✅ Pago real en testnet, hacia una cuenta de demostración |
+| Tarjeta Visa virtual y retiro a Nequi | 🟡 Simulados: muestran cómo sería |
 | Salida por la tienda del barrio | ✅ Contrato en testnet, fuera del menú |
 
 **Dos retiros de prueba hechos el 19/12/2026**, cada uno de 5,77 USDC → $10.656:
 - Referencia 76717094: [ver el pago](https://stellar.expert/explorer/testnet/tx/334c9ac68c0b068ece58b856f8861b691e9df2f539d6cfdc06cabe7d1cce6d4c)
 - Referencia 86961883: [ver el pago](https://stellar.expert/explorer/testnet/tx/1393b4bf9c24cf5b26542cccb714cda21c1493ee83c18832043e19bc671bd464)
+
+**Dos envíos de prueba del mismo día**, cada uno de 1,16 USDC ($4.000) y con una sola firma:
+- Al banco de prueba, que lo marcó como completado: [ver el pago](https://stellar.expert/explorer/testnet/tx/fe0d6ba695f99868958725cd051e0789078f30d2f62acada5aa052e07285e276)
+- A la cuenta de demostración tipo Decaf: [ver el pago](https://stellar.expert/explorer/testnet/tx/5ac8401719f5d22211627ae25d95a0f903eee212526713f6d1c5d66cd1100261)
 
 ## Límites honestos
 - **Montos muy pequeños**: MoneyGram recibe desde 1 USDC (unos $3.500) y en su ambiente de prueba cobra 3 USDC. Eso es cerca de la mitad de $20.000 y 17 % de $60.000. La tarifa real está por confirmar.
@@ -84,7 +89,12 @@ MONEYGRAM_SK=
 
 El banco y la cuenta son inventados: no llega plata a nadie. Para una salida real en pesos se necesita un ancla colombiana.
 
-**Tarjeta** es solo una simulación: no está conectada a ningún emisor.
+**A mi Decaf** paga con una sola firma de Varial a una cuenta de demostración que hace de alcancía:
+- La cuenta la crea la página. **No pertenece a Decaf.**
+- La tarjeta Visa virtual y "Retirar a Nequi" son simulados. Esta página no está conectada con Decaf, Visa ni Nequi.
+- El mínimo de 10 USDC para Nequi viene de la [ayuda de Decaf](https://intercom.help/decaf/en/articles/11180732-withdrawals-in-colombia).
+
+`VITE_RESERVA_USDC` guarda en Varial los USDC de prueba del retiro en MoneyGram: si un envío los toca, la página no pide la firma.
 
 Código: [`ancla.ts`](web/src/ancla.ts), [`pagar.ts`](web/src/pagar.ts).
 
