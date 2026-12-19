@@ -32,6 +32,7 @@ p { margin: 0; }
 .tarjeta { background: var(--sol); color: var(--negro); border: 3px solid var(--negro); box-shadow: 7px 7px 0 var(--amapola); margin-right: 7px; padding: 18px 16px 24px; display: grid; gap: 20px; }
 .tarjeta h2 { margin-bottom: 8px; }
 .monto { font: 60px/1 var(--titulo); letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.codigo { font: 700 18px/1.4 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; background: var(--blanco); border: 3px solid #000; padding: 12px; }
 .reloj { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 10px; }
 button { font: inherit; font-weight: 800; min-height: 60px; width: 100%; padding: 10px 6px; border-radius: 0; border: 3px solid #000; background: var(--blanco); color: var(--negro); cursor: pointer; }

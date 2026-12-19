@@ -31,6 +31,16 @@ async function formulario(saldo: number) {
     <p class="confianza">${icono("🔒")}<span>Su plata queda guardada hasta que usted diga “Recibí”.</span></p>`;
 }
 
+/** Cuenta nueva, todavía sin plata: cómo recibir la primera. */
+function paraRecibir(codigo: string) {
+  return `<section class="tarjeta">
+      <h2>Su cuenta está lista</h2>
+      <p>Comparta este código con quien le va a enviar plata:</p>
+      <p class="codigo">${limpio(codigo)}</p>
+      <button class="principal" data-accion="copiar">Copiar mi código</button>
+    </section>`;
+}
+
 registrar({
   ruta: "mama",
   nombre: icono("🌺") + "Mamá",
@@ -40,14 +50,19 @@ registrar({
         <button class="principal" data-accion="entrar">${icono("👆")}Entrar con mi huella</button>
         <button data-accion="crear">Es mi primera vez</button>`;
     const [saldo, pedidos] = await Promise.all([caja.saldo(), caja.pedidos("mama")]);
+    const codigo = saldo === 0 && !pedidos.length ? caja.codigo?.() : "";
     const enCurso = pedidos.filter(vivo).at(-1);
     return `<h1>Hola, Doña Marta</h1>
       <section class="saldo"><span class="etiqueta">Su saldo</span><strong>${pesos(saldo)}</strong></section>
-      ${enCurso ? pedidoEnCurso(enCurso) : ultimoCerrado(pedidos) + (await formulario(saldo))}`;
+      ${codigo ? paraRecibir(codigo) : enCurso ? pedidoEnCurso(enCurso) : ultimoCerrado(pedidos) + (await formulario(saldo))}`;
   },
   acciones: {
     entrar: () => caja.entrar("mama"),
     crear: () => caja.entrar("mama", true),
+    async copiar() {
+      await navigator.clipboard.writeText(caja.codigo?.() ?? "");
+      avisar("Código copiado.");
+    },
     monto: (v) => void (cop = Number(v)),
     tipo: (v) => void (tipo = v as Tipo),
     tienda: (v) => void (tienda = v),

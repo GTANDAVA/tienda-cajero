@@ -47,6 +47,7 @@ export function cajaRed(contrato: string, token: string, idTienda: string): Caja
     cinta: "Red de prueba: esta plata no es real",
     dentro: (rol) => !!cuentaDe(rol),
     entrar: (rol, nueva) => (rol === "tendero" ? entrarConVarial(token) : nueva ? crearCuenta() : entrarConHuella()),
+    codigo: cuentaHuella,
     async saldo() {
       return aPesos((await leer<bigint>(token, "balance", { id: cuentaHuella() })) ?? 0n);
     },

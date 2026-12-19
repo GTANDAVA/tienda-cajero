@@ -21,6 +21,8 @@ export interface Caja {
   cinta: string;
   dentro(rol: Rol): boolean;
   entrar(rol: Rol, nueva?: boolean): Promise<void>;
+  /** Código de la cuenta de la clienta, para que otra persona le envíe plata. */
+  codigo?(): string;
   saldo(): Promise<number>;
   tiendas(): Promise<Tienda[]>;
   pedidos(rol: Rol): Promise<Pedido[]>;
