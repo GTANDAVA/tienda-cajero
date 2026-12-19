@@ -11,7 +11,7 @@ Doña Marta tiene su plata en TuCOP (COPm, red Celo) y necesita billetes para me
 - Las rutas para cambiar su plata existen, pero están en otras redes y en otro idioma.
 
 ## La solución
-`TuCOP (COPm) → buscador de rutas → USDC en Stellar → MoneyGram → billetes`
+`TuCOP (COPm) → buscador de rutas → USDC en Stellar → billetes, banco o tarjeta`
 
 1. Doña Marta elige cuánto quiere y ve **cuánto le llegaría, en pesos**.
 2. Toca **Traer mi plata**: la página escoge la ruta que más le deja.
@@ -25,6 +25,8 @@ Doña Marta tiene su plata en TuCOP (COPm, red Celo) y necesita billetes para me
 | Viaje de Celo a Stellar | 🟡 Simulado: la página no mueve plata en Celo |
 | Pago de USDC en Stellar | ✅ Real en testnet, con USDC de prueba |
 | Retiro en MoneyGram | ✅ Ambiente de prueba: da una referencia, no billetes |
+| Transferencia a un banco | 🟡 Conectada al ancla de prueba de Stellar; el banco es ficticio |
+| Tarjeta virtual | 🟡 Simulada: muestra cómo sería |
 | Salida por la tienda del barrio | ✅ Contrato en testnet, fuera del menú |
 
 **Dos retiros de prueba hechos el 19/12/2026**, cada uno de 5,77 USDC → $10.656:
@@ -73,6 +75,18 @@ Para probarla, agregue a `web/.env.local` la clave de prueba que entrega MoneyGr
 ```
 MONEYGRAM_SK=
 ```
+
+## Usar la plata sin sacar billetes
+**A mi banco** usa el [ancla de prueba oficial de Stellar](https://testanchor.stellar.org/.well-known/stellar.toml), con los estándares SEP-10 y SEP-24:
+1. Varial firma una vez y llena una billetera de prueba.
+2. Se abre la ventana del banco de prueba. La página muestra qué dato va en cada casilla.
+3. La página revisa el monto, la moneda y el número de control, y paga en Stellar testnet.
+
+El banco y la cuenta son inventados: no llega plata a nadie. Para una salida real en pesos se necesita un ancla colombiana.
+
+**Tarjeta** es solo una simulación: no está conectada a ningún emisor.
+
+Código: [`ancla.ts`](web/src/ancla.ts), [`pagar.ts`](web/src/pagar.ts).
 
 ## Tecnología
 - Contrato inteligente Soroban (Rust), Stellar testnet. USDC de prueba.

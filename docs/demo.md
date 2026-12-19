@@ -22,6 +22,9 @@ Ella solo ve pesos."
 5. Muestra el número de referencia.
    "Con este número y su documento, recoge los billetes."
 
+**Si hay tiempo, en "Usar"**: "También puede enviar a su banco o pagar con una tarjeta".
+Mostrar la transferencia con `?demo#pagar`: un solo toque. La tarjeta es una simulación.
+
 ## 4. La prueba (15 s)
 Abrir un retiro ya hecho, referencia 86961883:
 https://stellar.expert/explorer/testnet/tx/1393b4bf9c24cf5b26542cccb714cda21c1493ee83c18832043e19bc671bd464
@@ -40,6 +43,8 @@ Lo que sigue: hablar con TuCOP y probarlo con ustedes."
 | ¿Qué es simulado? | El viaje de Celo a Stellar. Los precios son reales. |
 | ¿Los billetes son reales? | No. Es el ambiente de prueba de MoneyGram. |
 | ¿Qué ruta usan? | LI.FI, el motor de Jumper: COPm → USDT en Celo, y un puente directo a USDC en Stellar. Hay dos rutas de respaldo. |
+| ¿La transferencia es real? | El pago va a la red de prueba de Stellar. El banco es ficticio. |
+| ¿La tarjeta funciona? | No todavía. Es una simulación de la idea. |
 | ¿Por qué Stellar? | Ahí está USDC y la salida a efectivo de MoneyGram. |
 | ¿Y los montos pequeños? | La tienda del barrio: la plata queda guardada en un contrato. |
 | ¿De quién son los datos? | De nadie: Marta Prueba es inventada. |
@@ -62,5 +67,5 @@ Todos son inventados y normalmente ya están escritos:
 
 ## Antes de empezar
 - [ ] La página abierta, en el mismo navegador del ensayo
-- [ ] Varial en Test Net, con al menos 5,87 USDC de prueba
+- [ ] Varial en Test Net, con al menos 5,87 USDC de prueba (cada transferencia de ensayo gasta cerca de 1,16)
 - [ ] Las capturas y el enlace del pago a la mano
