@@ -158,6 +158,20 @@ Código: [`cambio.ts`](web/src/cambio.ts), [`puentes.ts`](web/src/puentes.ts), [
 
 Los montos son pequeños ($4.000 u $8.000) y quien firma es la persona, en TuCOP: la página nunca ve sus claves.
 
+**Otra opción, ya probada: Layerswap, sin conectar la billetera.** Es el camino del envío real de la tabla:
+1. En TuCOP, cambie pesos (COPm) a dólares (USDC).
+2. Abra [Layerswap con la ruta ya escrita](https://layerswap.io/app?from=CELO_MAINNET&fromAsset=USDC&to=STELLAR_MAINNET&toAsset=USDC&amount=1&depositMethod=deposit_address) y pegue su dirección de Varial.
+3. Layerswap entrega una dirección que empieza por `0x`.
+4. En TuCOP, toque **Enviar** y mande a esa dirección la moneda, la red y el monto que pide la página.
+5. Los USDC llegan a Varial.
+
+| | Jumper | Layerswap |
+|---|---|---|
+| Conectar TuCOP | Sí, con WalletConnect | No |
+| Qué sale de TuCOP | Pesos (COPm) | Dólares (USDC), después de un cambio en TuCOP |
+| Firmas en TuCOP | Permiso y envío | Cambio y envío |
+| Prueba real hasta Varial | 🟡 Falta terminarla | ✅ 1 USDC → 0,967 USDC en 17 segundos |
+
 **Opcional:** con `VITE_WALLETCONNECT`, un identificador público de [Reown](https://dashboard.reown.com), los tres pasos se hacen sin salir de la página, con LI.FI, el motor de Jumper. El permiso es por el monto exacto, la respuesta del puente se revisa antes de firmar y, si TuCOP no confirma, la pantalla no ofrece repetir. Solo lo probamos con una billetera simulada.
 
 Código: [`wallet-connect.ts`](web/src/wallet-connect.ts), [`envio-real.ts`](web/src/envio-real.ts), [`real.ts`](web/src/real.ts).
