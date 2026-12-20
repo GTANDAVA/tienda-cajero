@@ -1,6 +1,8 @@
 # Mano a Mano
 
 ## Para el jurado (2 minutos)
+**▶ [Ver el video de la demo (1:26)](https://youtu.be/zFk9ER4MYlQ)**, con voz y subtítulos en español.
+
 1. Abra **https://mano-a-mano-six.vercel.app** en el celular o el computador. No necesita instalar nada.
 2. En **TuCOP**, elija un monto, mire cuánto le llegaría y toque **Traer mi plata**.
 3. En **Billetes**, toque **Retirar**: en esta versión es una simulación.
@@ -35,6 +37,18 @@ Doña Marta tiene su plata en TuCOP (COPm, red Celo) y necesita billetes para me
 2. Toca **Traer mi plata**: la página escoge la ruta que más le deja.
 3. Toca **Retirar en MoneyGram** y recibe un número de referencia.
 4. Con el número y su documento, recoge los billetes en un punto MoneyGram de Colombia.
+
+## El video, paso a paso
+| Minuto | Qué se ve | ¿Real o simulado? |
+|---|---|---|
+| [0:00](https://youtu.be/zFk9ER4MYlQ) | El problema de Doña Marta | Personaje inventado |
+| [0:14](https://youtu.be/zFk9ER4MYlQ?t=14) | La idea: del celular a la mano | Precio en vivo |
+| [0:28](https://youtu.be/zFk9ER4MYlQ?t=28) | Comparar rutas y **Traer mi plata** | Precios reales, viaje simulado |
+| [0:44](https://youtu.be/zFk9ER4MYlQ?t=44) | Retirar en MoneyGram y ver el pago en Stellar | Capturas del retiro de prueba 86961883 |
+| [1:00](https://youtu.be/zFk9ER4MYlQ?t=60) | Pagar con la huella y abrir Decaf | Pago real en testnet con un lector de huella virtual; Decaf simulado |
+| [1:10](https://youtu.be/zFk9ER4MYlQ?t=70) | Lo que sigue y los enlaces | |
+
+La espera del pago con huella está acelerada, y el video lo indica. La voz fue generada con IA.
 
 ## ¿Qué funciona hoy?
 | Parte | Estado |
@@ -114,7 +128,7 @@ Código: [`cambio.ts`](web/src/cambio.ts), [`puentes.ts`](web/src/puentes.ts), [
 ## La salida: billetes en MoneyGram
 En pantalla, Doña Marta sigue dos pasos: **Traer mi plata** y **Retirar en MoneyGram**.
 
-- Con una clave de prueba, se abre el guichet de prueba de MoneyGram.
+- Con una clave de prueba, se abre la ventana de prueba de MoneyGram.
 - La página crea una billetera de prueba para la mamá. Varial la llena con **una sola firma**, y esa billetera paga a MoneyGram en Stellar testnet.
 - Si el retiro queda a medias, la plata de prueba sigue en esa billetera y el siguiente intento la usa.
 - Sin la clave, o con `?demo`, la pantalla muestra una simulación.
