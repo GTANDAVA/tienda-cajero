@@ -140,7 +140,7 @@ El banco y la cuenta son inventados: no llega plata a nadie. Para una salida rea
 - La tarjeta Visa virtual y "Retirar a Nequi" son simulados. Esta página no está conectada con Decaf, Visa ni Nequi.
 - El mínimo de 10 USDC para Nequi viene de la [ayuda de Decaf](https://intercom.help/decaf/en/articles/11180732-withdrawals-in-colombia).
 
-**Con la huella (sitio en internet).** Quien abre la página en un aparato con huella firma el pago con una passkey, sin extensión:
+**Con la huella (sitio en internet).** Quien abre la página en un aparato con huella firma el pago con una passkey, sin extensión. En el computador también puede **firmar con Varial**:
 - La cuenta es un contrato inteligente en testnet. Una cuenta de prueba del navegador paga el costo de la red.
 - El pago va en XLM de prueba a una cuenta de demostración: $1.000 se muestran como 1 XLM. Es un ejemplo, no un precio.
 - El banco y Decaf siguen siendo simulados. Código: [`pago-huella.ts`](web/src/pago-huella.ts).

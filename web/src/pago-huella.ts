@@ -3,6 +3,7 @@
 import { preparar, leer, pagador, enviarPagado } from "./cadena";
 import { crearCuenta, cuentaHuella, entrarConHuella, llamarConHuella } from "./huella";
 import type { Operation } from "@stellar/stellar-sdk";
+import { pagarXlm } from "./varial";
 
 const XLM = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"; // contrato de XLM en testnet
 const DESTINO = "GDEHN7V37D6G7BQCENJDYBJRG3V54GADWHAYMJXNTQWKIDPBF4QQO2IB"; // cuenta de demostración, sin dueño real
@@ -26,7 +27,7 @@ async function claro<T>(paso: () => Promise<T>, mensaje: string): Promise<T> {
     return await paso();
   } catch (e) {
     const texto = e instanceof Error ? e.message : "";
-    throw /huella|red de prueba|La red|La operación/.test(texto) ? e : new Error(mensaje);
+    throw /huella|red de prueba|La red|La operación|Varial/.test(texto) ? e : new Error(mensaje);
   }
 }
 
@@ -43,3 +44,7 @@ export async function pagarConHuella(cop: number): Promise<string> {
     return llamarConHuella(XLM, "transfer", { from: cuentaHuella(), to: DESTINO, amount });
   }, "El pago no salió. Intente de nuevo.");
 }
+
+/** El mismo pago, firmado con la extensión Varial. */
+export const pagarConVarial = (cop: number) =>
+  claro(() => pagarXlm(DESTINO, enXlm(cop).toFixed(7)), "El pago no salió. Intente de nuevo.");

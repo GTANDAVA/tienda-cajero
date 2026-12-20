@@ -41,7 +41,7 @@ async function aceptarMoneda(codigo: string, emisor: string) {
 }
 
 async function conectar() {
-  if (!(await isConnected()).isConnected) throw new Error("Instale la extensión Varial para continuar.");
+  if (!(await isConnected()).isConnected) throw new Error("Varial funciona en el computador, con su extensión instalada.");
   const r = await requestAccess();
   revisar(r.error);
   await enPrueba();
@@ -75,6 +75,19 @@ export async function fondear(mama: Keypair, nueva: boolean, monto: number, emis
   }
   tx.addOperation(Operation.payment({ destination, asset: usdc, amount: monto.toFixed(2) }));
   return firmar(tx.setTimeout(180).build(), nueva ? mama : undefined);
+}
+
+/** Paga XLM de prueba con una firma. Si la cuenta es nueva, la red de prueba la llena gratis. */
+export async function pagarXlm(destination: string, amount: string) {
+  await conectar();
+  const r = await fetch(`https://horizon-testnet.stellar.org/accounts/${cuenta}`);
+  if (r.status === 404 && !(await fetch(`https://friendbot.stellar.org/?addr=${cuenta}`)).ok)
+    throw new Error("La red de prueba no responde. Intente de nuevo.");
+  const tx = new TransactionBuilder(await servidor.getAccount(cuenta), { fee: BASE_FEE, networkPassphrase: RED })
+    .addOperation(Operation.payment({ destination, asset: Asset.native(), amount }))
+    .setTimeout(180)
+    .build();
+  return firmar(tx);
 }
 
 /** Una acción en el contrato, firmada por la cuenta de la tienda. */

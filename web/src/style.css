@@ -117,3 +117,7 @@ button:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
 .guichet::backdrop { background: rgb(0 0 0 / .75); }
 .guichet button { min-height: 48px; border: 0; border-bottom: 3px solid #000; background: var(--sol); color: var(--negro); font: inherit; font-weight: 800; }
 .guichet div { min-height: 0; }
+
+/* Debajo del botón de la huella: la otra forma de firmar, en pequeño. */
+.firma { display: grid; gap: 6px; }
+.firma .otra { min-height: 44px; padding: 4px; border: 0; background: none; box-shadow: none; color: inherit; font-size: 0.95rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }

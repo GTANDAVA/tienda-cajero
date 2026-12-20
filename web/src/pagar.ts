@@ -31,15 +31,15 @@ if (!enRed && !pideDemo && window.PublicKeyCredential)
     })
     .catch(() => {});
 
-/** Firma con la huella, o simula si el aparato no la tiene. Responde el número del pago. */
-async function pagar(cop: number) {
+/** Firma con la huella o con Varial, o simula si el aparato no la tiene. Responde el número del pago. */
+async function pagar(cop: number, firma: string) {
   if (!huella) {
     await caja.retirar(cop); // baja el saldo ficticio
     return "";
   }
   if ((await caja.saldo()) < cop) throw new Error("No le alcanza el saldo. Primero traiga plata de TuCOP.");
-  const { pagarConHuella } = await import("./pago-huella");
-  const hash = await pagarConHuella(cop);
+  const { pagarConHuella, pagarConVarial } = await import("./pago-huella");
+  const hash = await (firma === "varial" ? pagarConVarial : pagarConHuella)(cop);
   await caja.retirar(cop).catch(() => {}); // el pago ya salió: nunca se repite
   return hash;
 }
@@ -58,10 +58,15 @@ const montos = () => `<div class="opciones">${MONTOS.map((m) => boton("monto", S
 
 const llave = () => localStorage.getItem("tienda-cajero:llave");
 /** El botón de pagar; antes, la primera vez, la cuenta con huella. */
-const principal = (accion: string, texto: string) => !huella || cuenta
-  ? `<button class="principal" data-accion="${accion}">${huella ? icono("👆") : ""}${texto}</button>`
-  : `<button class="principal" data-accion="cuenta" data-valor="${llave() ? "" : "nueva"}">${icono("👆")}${llave() ? "Entrar con mi huella" : "Activar mi huella"}</button>
-  ${llave() ? `<button data-accion="cuenta" data-valor="nueva">Crear una cuenta nueva</button>` : ""}`;
+const principal = (accion: string, texto: string) => {
+  if (!huella) return `<button class="principal" data-accion="${accion}">${texto}</button>`;
+  const tiene = !!llave();
+  const boton = cuenta
+    ? `<button class="principal" data-accion="${accion}">${icono("👆")}${texto}</button>`
+    : `<button class="principal" data-accion="cuenta" data-valor="${tiene ? "" : "nueva"}">${icono("👆")}${tiene ? "Entrar con mi huella" : "Activar mi huella"}</button>`;
+  return `<div class="firma">${boton}<button class="otra" data-accion="${accion}" data-valor="varial">o firmar con Varial</button></div>
+  ${tiene && !cuenta ? `<button data-accion="cuenta" data-valor="nueva">Crear una cuenta nueva</button>` : ""}`;
+};
 const aviso = () => `Pago de prueba en Stellar: ${cop / 1_000} XLM sin valor, a una cuenta de demostración. No llega plata a una cuenta real.`;
 
 /** La ficha del banco de prueba está en inglés: aquí va cada dato, todos inventados. */
@@ -139,13 +144,13 @@ registrar({
       cuenta = cuentaHuella();
       avisar("Listo. Su huella ya es su llave.");
     },
-    async transferir() {
+    async transferir(v) {
       if (enRed) {
         const [{ prepararTransferencia }, dolar] = await Promise.all([import("./ancla"), dolarHoy()]);
         tramite = await prepararTransferencia(Math.ceil((cop / dolar) * 100) / 100);
         return;
       }
-      recibo = { cop, hash: await pagar(cop), llego: true };
+      recibo = { cop, hash: await pagar(cop, v), llego: true };
       avisar(recibo.hash ? "Listo. Stellar confirmó el pago de prueba." : "Listo. Transferencia simulada.");
     },
     async abrir() {
@@ -164,7 +169,7 @@ registrar({
     otra() {
       recibo = null;
     },
-    async decaf() {
+    async decaf(v) {
       let hash = "";
       if (enRed) {
         const [{ enviarADecaf }, { USDC_PRUEBA }] = await Promise.all([import("./billetera"), import("./guichet")]);
@@ -172,7 +177,7 @@ registrar({
         hash = await enviarADecaf(Math.ceil((cop / dolar) * 100) / 100, USDC_PRUEBA);
         await leerDecaf().catch(() => {}); // el pago ya salió: un corte aquí no lo repite
       } else {
-        hash = await pagar(cop);
+        hash = await pagar(cop, v);
         enDecaf = (enDecaf ?? 0) + cop;
       }
       enviado = { cop, hash };
