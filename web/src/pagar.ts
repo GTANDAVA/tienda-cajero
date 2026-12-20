@@ -11,10 +11,10 @@ const MINIMO_NEQUI = 10; // USDC, según la ayuda de Decaf
 const EJEMPLO = 40_000;
 /** Lo que la app Decaf ya ofrece, según su ayuda (20/12/2026). Aquí solo se muestra: nada está conectado. */
 const EN_DECAF = [
-  ["🌐", "Comprar por internet y pagar suscripciones", "Donde acepten Visa"],
-  ["📱", "Pagar con el celular", "Google Pay o Apple Pay"],
-  ["👪", "Enviar pesos a la cuenta de otra persona", "Desde 10 USDC"],
-  ["💵", "Sacar billetes en MoneyGram", "Con un número de referencia"],
+  ["👤", "Enviar a un usuario Decaf", "Con su nombre de usuario"],
+  ["🌱", "Ahorrar con rendimiento", "Tiene riesgo: puede perder plata"],
+  ["🇺🇸", "Recibir dólares", "Con una cuenta en USD a su nombre"],
+  ["🏪", "Pagar en comercios Decaf", "En los que reciben USDC"],
 ];
 type Uso = "banco" | "decaf";
 
@@ -110,7 +110,7 @@ const decaf = () => `
   <div class="simulado">
     <h2>Mi Decaf <span class="etiqueta">simulado</span></h2>
     <div class="plastico">
-      <span>Tarjeta Visa virtual</span>
+      <span class="pronto">Tarjeta Visa virtual <em>próximamente</em></span>
       <strong>${enDecaf === null ? "…" : pesos(enDecaf)}</strong>
       <span>•••• •••• •••• 0000<br>MARTA PRUEBA</span>
     </div>
@@ -120,8 +120,9 @@ const decaf = () => `
     <p class="suave">Nequi: mínimo ${MINIMO_NEQUI} USDC${dolar ? `, unos ${pesos(Math.ceil((MINIMO_NEQUI * dolar) / 100) * 100)}` : ""}.
       Esta página no está conectada con Decaf, Visa ni Nequi.</p>
     <h2>En la app Decaf también puede</h2>
-    <ul class="posible">${EN_DECAF.map(([dibujo, que, como]) => `<li>${icono(dibujo)}<span>${que}<small>${como}</small></span></li>`).join("")}</ul>
-    <p class="suave">Aquí no se pueden usar todavía. La tarjeta virtual cuesta 5 dólares, una sola vez.
+    <div class="posible">${EN_DECAF.map(([dibujo, que, como]) =>
+      `<button disabled>${icono(dibujo)}<span>${que}<small>${como}</small></span><em>simulado</em></button>`).join("")}</div>
+    <p class="suave">Estos servicios son de Decaf. Aquí no se pueden usar todavía.
       <a href="https://intercom.help/decaf/en/" target="_blank" rel="noreferrer">Ver la ayuda de Decaf (en inglés)</a></p>
   </div>`;
 

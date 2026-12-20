@@ -124,9 +124,11 @@ button:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
 
 .respaldo { margin: 0 0 12px; }
 
-/* Servicios que existen en la app Decaf, pero no en esta página: en gris y sin botón. */
-.posible { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.posible li { display: grid; grid-template-columns: 28px 1fr; align-items: center; gap: 8px; padding: 10px 12px; border: 2px dashed #555; background: #e4e0d0; color: #444; font-weight: 700; }
+/* Servicios que existen en la app Decaf, pero no en esta página: botones en gris que no se tocan. */
+.posible { display: grid; gap: 8px; }
+.posible button { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 8px; padding: 10px 12px; border: 2px dashed #555; background: #e4e0d0; color: #444; font-weight: 700; text-align: left; opacity: 1; }
 .posible .icono { filter: grayscale(1); }
 .posible small { display: block; font-weight: 500; }
+.posible em, .pronto em { padding: 2px 8px; background: var(--blanco); color: #333; font-size: 14px; font-style: normal; font-weight: 700; }
+.pronto { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .simulado .suave a { color: inherit; }

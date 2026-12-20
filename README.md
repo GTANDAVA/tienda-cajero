@@ -146,16 +146,16 @@ El banco y la cuenta son inventados: no llega plata a nadie. Para una salida rea
 - El pago va en XLM de prueba a una cuenta de demostración: $1.000 se muestran como 1 XLM. Es un ejemplo, no un precio.
 - El banco y Decaf siguen siendo simulados. Código: [`pago-huella.ts`](web/src/pago-huella.ts).
 
-**En gris, lo que la app Decaf ya ofrece.** La página lo muestra como posibilidad y no lo tiene conectado:
+**En gris, lo que Decaf ofrece en su app.** Son botones marcados "simulado": la página los muestra como posibilidad y no los tiene conectados.
 
 | Servicio | Fuente |
 |---|---|
-| Comprar donde acepten Visa | [Tarjeta](https://intercom.help/decaf/en/articles/12487189-add-funds-to-your-card). Las suscripciones son un uso posible de la tarjeta, no una función aparte |
-| Google Pay y Apple Pay | [Google Pay](https://intercom.help/decaf/en/articles/13046409-add-your-digital-card-to-google-pay), [Apple Pay](https://intercom.help/decaf/en/articles/13046378-add-your-digital-card-to-apple-pay) |
-| Enviar pesos a la cuenta de otra persona | [Cuentas de terceros](https://intercom.help/decaf/en/articles/12771035-third-party-payments-latam) |
-| Sacar billetes en MoneyGram | [Retiro en efectivo](https://intercom.help/decaf/en/articles/11403352-withdraw-to-cash-using-moneygram) |
+| Enviar a un usuario Decaf | [App Store](https://apps.apple.com/us/app/decaf-wallet/id1616564038): se busca por nombre de usuario |
+| Ahorrar con rendimiento | [Invertir](https://intercom.help/decaf/en/articles/11088079-crypto-invest): pasa por Lulo y tiene riesgo de perder la plata |
+| Recibir dólares (cuenta USD) | [Recibir desde EE. UU.](https://intercom.help/decaf/en/articles/9946937-how-to-receive-a-usd-transfer-from-another-person): también para quien no vive allá, con límites |
+| Pagar en comercios Decaf | [Caso de Stellar](https://stellar.org/case-studies/decaf): los comercios pueden recibir pagos. No comprobamos cuáles hay en Medellín |
 
-La tarjeta virtual cuesta [5 dólares](https://intercom.help/decaf/en/articles/12152819-card-faq). Colombia no está en la lista de países excluidos. En su ayuda no encontramos recargas de celular ni pago de facturas, así que no los mostramos.
+La tarjeta Visa dice "próximamente", como en su ficha de la App Store. Su [ayuda](https://intercom.help/decaf/en/articles/12152819-card-faq) ya explica cómo activarla: falta confirmarlo con Decaf.
 
 `VITE_RESERVA_USDC` guarda en Varial los USDC de prueba del retiro en MoneyGram: si un envío los toca, la página no pide la firma.
 
