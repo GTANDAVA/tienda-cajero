@@ -83,6 +83,7 @@ Lo que suponemos para esta demo, y lo que falta comprobar:
 | Ella puede mostrar un documento | MoneyGram y Decaf lo piden; sin documento no hay retiro |
 
 - **Montos pequeños**: los 3 USDC de prueba son cerca de la mitad de $20.000 y 17 % de $60.000. Para esos montos está la tienda del barrio: el contrato guarda la plata desde $2.000 y le paga al tendero cuando ella dice "Recibí".
+- **A veces sale una sola ruta, de unos 20 minutos**: LI.FI permite 75 cotizaciones cada 2 horas por conexión a internet, y cada búsqueda usa hasta 3. Si se acaban, la ruta de 1 minuto y las que pasan por Base no dan precio. Queda la de USDT0, y la página lo avisa. Los 20 minutos son una estimación nuestra, no una medición. Una versión real usaría una clave de LI.FI con más cupo.
 - **Montos muy grandes**: hay poca liquidez de COPm. Cambiar 500.000 COPm cuesta cerca de 1,3 %; cambiar 5 millones, cerca de 28 %.
 - **El dólar sube y baja**: si la plata se queda en USDC, su valor en pesos cambia. Por eso la idea es usarla pronto.
 - **Firma**: en la demo firma Varial, y la billetera de la mamá vive en el navegador. Sirve solo para la red de prueba.

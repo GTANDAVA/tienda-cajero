@@ -66,6 +66,7 @@ Todos son inventados y normalmente ya están escritos:
 
 ## Si algo falla
 - **MoneyGram no abre**: agregar `?demo` a la dirección; muestra una simulación.
+- **Solo sale una ruta de 20 minutos**: se acabaron las consultas de precios de LI.FI. La página lo explica; el resto de la demo sigue igual.
 - **No hay internet**: mostrar las capturas del retiro 86961883.
 - **Preguntan por la tienda**: abrir `#mama` y `#tendero`. Ella pide, el tendero entrega, ella toca "Recibí" y él cobra.
 

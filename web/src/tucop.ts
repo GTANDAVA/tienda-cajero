@@ -27,11 +27,16 @@ function marcar(n: number) {
   document.querySelectorAll(".pasos li").forEach((li, i) => li.classList.toggle("hecho", i < n));
 }
 
+/** Sin la ruta directa, la página explica por qué hay menos rutas y por qué tardan más. */
+const respaldo = (b: Busqueda) => b.rutas.some((r) => r.nombre.startsWith("LI.FI")) ? "" : `
+    <p class="suave respaldo"><b>Esta es una ruta de respaldo.</b> La ruta rápida, de cerca de 1 minuto, no dio precio ahora:
+      su servicio limita las consultas. Vuelva a mirar más tarde.</p>`;
+
 function resumen(b: Busqueda | null | undefined) {
   if (b === undefined) return `<p class="llega" role="status">Buscando la mejor ruta…</p>`;
   if (b === null) return `<p class="llega" role="status">Sin precios en este momento. Puede ver la simulación.</p>`;
   return `
-    <p class="llega" role="status">Le llegarían <b>${pesos(b.mejor.cop)}</b> en unos ${minutos(b.mejor.minutos)}</p>
+    <p class="llega" role="status">Le llegarían <b>${pesos(b.mejor.cop)}</b> en unos ${minutos(b.mejor.minutos)}</p>${respaldo(b)}
     <details class="rutas">
       <summary>Ver cómo viaja</summary>
       <ul>${b.rutas.map((r) =>
