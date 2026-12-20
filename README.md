@@ -1,10 +1,11 @@
 # Mano a Mano
 
 ## Para el jurado (2 minutos)
-1. Abra **https://mano-a-mano-six.vercel.app** en el celular o el computador. No necesita cuenta: los pagos de esta versión son simulados.
+1. Abra **https://mano-a-mano-six.vercel.app** en el celular o el computador. No necesita instalar nada.
 2. En **TuCOP**, elija un monto, mire cuánto le llegaría y toque **Traer mi plata**.
-3. En **Billetes**, toque **Retirar**. En **Usar**, pruebe el banco y Decaf.
-4. Vea los pagos que ya hicimos en la red de prueba de Stellar:
+3. En **Billetes**, toque **Retirar**: en esta versión es una simulación.
+4. En **Usar**, active su huella y pague: es un pago de verdad en la red de prueba, con XLM sin valor. Sin lector de huella, la página lo simula.
+5. Vea los pagos que ya hicimos en la red de prueba de Stellar:
    - [Retiro en MoneyGram, referencia 76717094](https://stellar.expert/explorer/testnet/tx/334c9ac68c0b068ece58b856f8861b691e9df2f539d6cfdc06cabe7d1cce6d4c)
    - [Retiro en MoneyGram, referencia 86961883](https://stellar.expert/explorer/testnet/tx/1393b4bf9c24cf5b26542cccb714cda21c1493ee83c18832043e19bc671bd464)
    - [Transferencia al banco de prueba](https://stellar.expert/explorer/testnet/tx/fe0d6ba695f99868958725cd051e0789078f30d2f62acada5aa052e07285e276)
@@ -138,6 +139,11 @@ El banco y la cuenta son inventados: no llega plata a nadie. Para una salida rea
 - La cuenta la crea la página. **No pertenece a Decaf.**
 - La tarjeta Visa virtual y "Retirar a Nequi" son simulados. Esta página no está conectada con Decaf, Visa ni Nequi.
 - El mínimo de 10 USDC para Nequi viene de la [ayuda de Decaf](https://intercom.help/decaf/en/articles/11180732-withdrawals-in-colombia).
+
+**Con la huella (sitio en internet).** Quien abre la página en un aparato con huella firma el pago con una passkey, sin extensión:
+- La cuenta es un contrato inteligente en testnet. Una cuenta de prueba del navegador paga el costo de la red.
+- El pago va en XLM de prueba a una cuenta de demostración: $1.000 se muestran como 1 XLM. Es un ejemplo, no un precio.
+- El banco y Decaf siguen siendo simulados. Código: [`pago-huella.ts`](web/src/pago-huella.ts).
 
 `VITE_RESERVA_USDC` guarda en Varial los USDC de prueba del retiro en MoneyGram: si un envío los toca, la página no pide la firma.
 

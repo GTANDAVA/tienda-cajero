@@ -1,7 +1,7 @@
 // Usar la plata sin sacar billetes: transferirla a un banco o enviarla a una alcancía tipo Decaf.
 import type { Tramite } from "./ancla";
 import { avisar, icono, refrescar, registrar } from "./app";
-import { caja, enlaceDemo, enRed } from "./conexion";
+import { caja, enlaceDemo, enRed, pideDemo } from "./conexion";
 import { pesos } from "./dinero";
 import { dolarHoy } from "./rutas";
 
@@ -19,7 +19,30 @@ let esperando = false;
 let enviado: { cop: number; hash: string } | null = null;
 let nequi = false; // muestra el ejemplo de Nequi
 let dolar = 0;
+let huella = false; // en internet, con lector de huella: pagos de prueba firmados por la persona
+let cuenta = "";
 let enDecaf: number | null = null; // pesos en la alcancía; null es "todavía no se sabe"
+
+if (!enRed && !pideDemo && window.PublicKeyCredential)
+  void PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()
+    .then((hay) => {
+      huella = hay;
+      if (hay) void refrescar();
+    })
+    .catch(() => {});
+
+/** Firma con la huella, o simula si el aparato no la tiene. Responde el número del pago. */
+async function pagar(cop: number) {
+  if (!huella) {
+    await caja.retirar(cop); // baja el saldo ficticio
+    return "";
+  }
+  if ((await caja.saldo()) < cop) throw new Error("No le alcanza el saldo. Primero traiga plata de TuCOP.");
+  const { pagarConHuella } = await import("./pago-huella");
+  const hash = await pagarConHuella(cop);
+  await caja.retirar(cop).catch(() => {}); // el pago ya salió: nunca se repite
+  return hash;
+}
 
 /** Lee la alcancía en Stellar. Las compras simuladas solo se restan en la pantalla. */
 async function leerDecaf() {
@@ -33,6 +56,14 @@ const boton = (accion: string, valor: string, texto: string, elegido: boolean) =
   `<button data-accion="${accion}" data-valor="${valor}" aria-pressed="${elegido}">${texto}</button>`;
 const montos = () => `<div class="opciones">${MONTOS.map((m) => boton("monto", String(m), pesos(m), m === cop)).join("")}</div>`;
 
+const llave = () => localStorage.getItem("tienda-cajero:llave");
+/** El botón de pagar; antes, la primera vez, la cuenta con huella. */
+const principal = (accion: string, texto: string) => !huella || cuenta
+  ? `<button class="principal" data-accion="${accion}">${huella ? icono("👆") : ""}${texto}</button>`
+  : `<button class="principal" data-accion="cuenta" data-valor="${llave() ? "" : "nueva"}">${icono("👆")}${llave() ? "Entrar con mi huella" : "Activar mi huella"}</button>
+  ${llave() ? `<button data-accion="cuenta" data-valor="nueva">Crear una cuenta nueva</button>` : ""}`;
+const aviso = () => `Pago de prueba en Stellar: ${cop / 1_000} XLM sin valor, a una cuenta de demostración. No llega plata a una cuenta real.`;
+
 /** La ficha del banco de prueba está en inglés: aquí va cada dato, todos inventados. */
 const ficha = (usdc: string) => `
   <div>
@@ -44,7 +75,7 @@ const ficha = (usdc: string) => `
   <p class="suave">Al terminar la ficha, esta página paga sola.</p>`;
 
 const banco = () => tramite ? ficha(tramite.usdc) : recibo ? `
-  <p class="llega" role="status"><b>${pesos(recibo.cop)}</b><br>${recibo.llego ? "El banco de prueba los recibió." : "Van en camino al banco de prueba."}</p>
+  <p class="llega" role="status"><b>${pesos(recibo.cop)}</b><br>${recibo.llego ? (huella ? "Llegaron a la cuenta de demostración." : "El banco de prueba los recibió.") : "Van en camino al banco de prueba."}</p>
   ${recibo.hash ? `<a class="seguir" href="https://stellar.expert/explorer/testnet/tx/${recibo.hash}" target="_blank" rel="noreferrer">Ver la prueba del pago</a>` : ""}
   <button data-accion="otra">Hacer otra transferencia</button>` : `
   <div>
@@ -52,18 +83,18 @@ const banco = () => tramite ? ficha(tramite.usdc) : recibo ? `
     <p>Marta Prueba<br>Cuenta de ahorros •••• 3456</p>
   </div>
   ${montos()}
-  <button class="principal" data-accion="transferir">Transferir ${pesos(cop)}</button>
-  <p class="suave">${enRed ? "El pago en Stellar es de prueba. No llega plata a una cuenta real." : "Es una simulación: no llega plata a una cuenta real."}</p>`;
+  ${principal("transferir", `Transferir ${pesos(cop)}`)}
+  <p class="suave">${huella ? aviso() : enRed ? "El pago en Stellar es de prueba. No llega plata a una cuenta real." : "Es una simulación: no llega plata a una cuenta real."}</p>`;
 
 const decaf = () => `
   <div>
     <h2>Enviar a mi Decaf</h2>
-    <p class="suave">${enRed ? "El pago en Stellar es de prueba, a una cuenta de demostración." : "Es una simulación."}</p>
+    <p class="suave">${huella ? aviso() : enRed ? "El pago en Stellar es de prueba, a una cuenta de demostración." : "Es una simulación."}</p>
   </div>
   ${enviado ? `<p class="llega" role="status"><b>${pesos(enviado.cop)}</b><br>llegaron a su Decaf de demostración.</p>
     ${enviado.hash ? `<a class="seguir" href="https://stellar.expert/explorer/testnet/tx/${enviado.hash}" target="_blank" rel="noreferrer">Ver la prueba del pago</a>` : ""}` : ""}
   ${montos()}
-  <button class="principal" data-accion="decaf">Enviar ${pesos(cop)}</button>
+  ${principal("decaf", `Enviar ${pesos(cop)}`)}
   <div class="simulado">
     <h2>Mi Decaf <span class="etiqueta">simulado</span></h2>
     <div class="plastico">
@@ -90,7 +121,7 @@ registrar({
       </div>
       ${uso === "banco" ? banco() : decaf()}
     </section>
-    ${enRed ? enlaceDemo("pagar") : ""}`,
+    ${enRed || huella ? enlaceDemo("pagar") : ""}`,
   acciones: {
     async uso(v) {
       uso = v === "decaf" ? "decaf" : "banco";
@@ -101,15 +132,21 @@ registrar({
     monto(v) {
       cop = Number(v);
     },
+    async cuenta(v) {
+      const [{ abrirCuenta }, { cuentaHuella }] = await Promise.all([import("./pago-huella"), import("./huella")]);
+      avisar("Un momento. Toque el lector cuando se lo pida.");
+      await abrirCuenta(v === "nueva");
+      cuenta = cuentaHuella();
+      avisar("Listo. Su huella ya es su llave.");
+    },
     async transferir() {
       if (enRed) {
         const [{ prepararTransferencia }, dolar] = await Promise.all([import("./ancla"), dolarHoy()]);
         tramite = await prepararTransferencia(Math.ceil((cop / dolar) * 100) / 100);
         return;
       }
-      await caja.retirar(cop); // en la demostración baja el saldo ficticio
-      recibo = { cop, hash: "", llego: true };
-      avisar("Listo. Transferencia simulada.");
+      recibo = { cop, hash: await pagar(cop), llego: true };
+      avisar(recibo.hash ? "Listo. Stellar confirmó el pago de prueba." : "Listo. Transferencia simulada.");
     },
     async abrir() {
       if (!tramite) return;
@@ -135,11 +172,11 @@ registrar({
         hash = await enviarADecaf(Math.ceil((cop / dolar) * 100) / 100, USDC_PRUEBA);
         await leerDecaf().catch(() => {}); // el pago ya salió: un corte aquí no lo repite
       } else {
-        await caja.retirar(cop);
+        hash = await pagar(cop);
         enDecaf = (enDecaf ?? 0) + cop;
       }
       enviado = { cop, hash };
-      avisar(enRed ? "Listo. Stellar confirmó el pago de prueba." : "Listo. Envío simulado.");
+      avisar(hash ? "Listo. Stellar confirmó el pago de prueba." : "Listo. Envío simulado.");
     },
     nequi() {
       nequi = true;

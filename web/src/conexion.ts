@@ -5,7 +5,7 @@ import { cajaDemo } from "./caja-demo";
 const { VITE_CONTRATO: contrato, VITE_TOKEN: token, VITE_TIENDA: tienda } = import.meta.env;
 
 /** Con ?demo en la dirección, cualquiera prueba la página sin cuenta ni huella. */
-const pideDemo = new URLSearchParams(location.search).has("demo");
+export const pideDemo = new URLSearchParams(location.search).has("demo");
 
 /** La página habla con Stellar testnet, no con la demostración. */
 export const enRed = !!(contrato && token && tienda) && !pideDemo;
