@@ -1,5 +1,17 @@
 # Mano a Mano
 
+## Para el jurado (2 minutos)
+1. Abra **https://mano-a-mano-six.vercel.app** en el celular o el computador. No necesita cuenta: los pagos de esta versión son simulados.
+2. En **TuCOP**, elija un monto, mire cuánto le llegaría y toque **Traer mi plata**.
+3. En **Billetes**, toque **Retirar**. En **Usar**, pruebe el banco y Decaf.
+4. Vea los pagos que ya hicimos en la red de prueba de Stellar:
+   - [Retiro en MoneyGram, referencia 76717094](https://stellar.expert/explorer/testnet/tx/334c9ac68c0b068ece58b856f8861b691e9df2f539d6cfdc06cabe7d1cce6d4c)
+   - [Retiro en MoneyGram, referencia 86961883](https://stellar.expert/explorer/testnet/tx/1393b4bf9c24cf5b26542cccb714cda21c1493ee83c18832043e19bc671bd464)
+   - [Transferencia al banco de prueba](https://stellar.expert/explorer/testnet/tx/fe0d6ba695f99868958725cd051e0789078f30d2f62acada5aa052e07285e276)
+   - [Envío a la cuenta de demostración tipo Decaf](https://stellar.expert/explorer/testnet/tx/5ac8401719f5d22211627ae25d95a0f903eee212526713f6d1c5d66cd1100261)
+
+Hecho durante el evento con ayuda de un asistente de IA. Solo testnet y datos de prueba.
+
 **Su plata de TuCOP, en billetes. Sin palabras raras y sin buscar la mejor ruta.**
 
 *In short: digital Colombian pesos on Celo (COPm) become cash through Stellar. An invisible route finder compares live prices, and MoneyGram pays out the cash. The withdrawal runs on Stellar testnet with MoneyGram's test environment; the Celo leg is simulated with real prices.*
