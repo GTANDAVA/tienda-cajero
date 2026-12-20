@@ -13,7 +13,7 @@
    - [Transferencia al banco de prueba](https://stellar.expert/explorer/testnet/tx/fe0d6ba695f99868958725cd051e0789078f30d2f62acada5aa052e07285e276)
    - [Envío a la cuenta de demostración tipo Decaf](https://stellar.expert/explorer/testnet/tx/5ac8401719f5d22211627ae25d95a0f903eee212526713f6d1c5d66cd1100261)
 
-**Ya pasó una vez con plata de verdad:** el 20/12/2026 salió 1 USDC de TuCOP (Celo) y llegaron 0,967 USDC a Varial (Stellar) en 17 segundos. [Cómo se hizo](#envío-real-de-tucop-a-varial).
+**Ya pasó una vez con plata de verdad:** el 20/12/2026 salió 1 USDC de TuCOP (Celo) y llegaron 0,967 USDC a Varial (Stellar) en 17 segundos. [Salida en Celo](https://celoscan.io/tx/0xdba39fb2df5827fbbbd481e2faf725e2386bee49085baa26b9c6d2819e790d4f) · [Llegada en Stellar](https://stellar.expert/explorer/public/tx/16f569226341a708479ad9fe75283e077860882a399370d036eaeaba63def165) · [Cómo se hizo](#envío-real-de-tucop-a-varial).
 
 Hecho durante el evento con ayuda de un asistente de IA. El recorrido del jurado usa testnet y datos de prueba. La única parte con plata de verdad es la pantalla `#real`, opcional y con montos mínimos.
 
@@ -134,11 +134,16 @@ Código: [`cambio.ts`](web/src/cambio.ts), [`puentes.ts`](web/src/puentes.ts), [
 
 **Lo que ya hicimos, el 20/12/2026, en las redes públicas:**
 
-| | Red | Monto |
-|---|---|---|
-| Cambio de pesos a dólares, dentro de TuCOP | Celo | 8.000 COPm → 2,37 USDC |
-| Salió de TuCOP | Celo | 1 USDC |
-| Llegó a Varial | Stellar | 0,967 USDC |
+| | Red | Monto | Hora (Colombia) | Transacción |
+|---|---|---|---|---|
+| Cambio de pesos a dólares, dentro de TuCOP | Celo | 8.000 COPm → 2,37 USDC | 10:30:38 | |
+| Salió de TuCOP | Celo | 1 USDC | 10:39:15 | [`0xdba39fb2…790d4f`](https://celoscan.io/tx/0xdba39fb2df5827fbbbd481e2faf725e2386bee49085baa26b9c6d2819e790d4f) |
+| Llegó a Varial | Stellar | 0,967 USDC | 10:39:32 | [`16f56922…def165`](https://stellar.expert/explorer/public/tx/16f569226341a708479ad9fe75283e077860882a399370d036eaeaba63def165) |
+
+**Para comprobarlo:**
+1. Abra la salida en Celo: 1 USDC va a la dirección de depósito del puente.
+2. Abra la llegada en Stellar: el puente paga 0,967 USDC a la cuenta de Varial.
+3. Compare las horas: 17 segundos entre las dos.
 
 - El viaje tardó 17 segundos. Se hizo a mano: TuCOP envió a una dirección de depósito del puente Layerswap.
 - El cambio y el envío fueron dos pasos separados. De los 2,37 USDC se envió 1.
