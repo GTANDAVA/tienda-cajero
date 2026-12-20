@@ -13,11 +13,13 @@
    - [Transferencia al banco de prueba](https://stellar.expert/explorer/testnet/tx/fe0d6ba695f99868958725cd051e0789078f30d2f62acada5aa052e07285e276)
    - [Envío a la cuenta de demostración tipo Decaf](https://stellar.expert/explorer/testnet/tx/5ac8401719f5d22211627ae25d95a0f903eee212526713f6d1c5d66cd1100261)
 
-Hecho durante el evento con ayuda de un asistente de IA. Solo testnet y datos de prueba.
+**Ya pasó una vez con plata de verdad:** el 20/12/2026 salió 1 USDC de TuCOP (Celo) y llegaron 0,967 USDC a Varial (Stellar) en 17 segundos. [Cómo se hizo](#envío-real-de-tucop-a-varial).
+
+Hecho durante el evento con ayuda de un asistente de IA. El recorrido del jurado usa testnet y datos de prueba. La única parte con plata de verdad es la pantalla `#real`, opcional y con montos mínimos.
 
 **Su plata de TuCOP, en billetes. Sin palabras raras y sin buscar la mejor ruta.**
 
-*In short: digital Colombian pesos on Celo (COPm) become cash through Stellar. An invisible route finder compares live prices, and MoneyGram pays out the cash. The withdrawal runs on Stellar testnet with MoneyGram's test environment; the Celo leg is simulated with real prices.*
+*In short: digital Colombian pesos on Celo (COPm) become cash through Stellar. An invisible route finder compares live prices, and MoneyGram pays out the cash. The withdrawal runs on Stellar testnet with MoneyGram's test environment; the Celo leg is simulated with real prices. We also moved 1 real USDC from TuCOP to a Stellar wallet through a bridge, by hand, in 17 seconds.*
 
 ## ¿Por qué Mano a Mano?
 - La plata sale del celular y llega a la mano de Doña Marta, en pesos.
@@ -54,7 +56,9 @@ La espera del pago con huella está acelerada, y el video lo indica. La voz fue 
 | Parte | Estado |
 |---|---|
 | Precios de las rutas | ✅ Reales, consultados en vivo |
-| Viaje de Celo a Stellar | 🟡 Simulado: la página no mueve plata en Celo |
+| Viaje de Celo a Stellar | 🟡 Simulado en **Traer mi plata** |
+| Envío real de TuCOP a Varial, a mano por un puente | ✅ Hecho una vez con 1 USDC |
+| TuCOP → Varial con Jumper (WalletConnect) | 🟡 La página lo prepara; TuCOP se conectó, falta terminar un envío |
 | Pago de USDC en Stellar | ✅ Real en testnet, con USDC de prueba |
 | Retiro en MoneyGram | ✅ Ambiente de prueba: da una referencia, no billetes |
 | Transferencia a un banco | ✅ Real en testnet, con el ancla de prueba de Stellar; el banco es ficticio |
@@ -87,9 +91,9 @@ Lo que suponemos para esta demo, y lo que falta comprobar:
 | Hipótesis | Límite |
 |---|---|
 | La rampa actual tarda hasta 24 horas y pide mínimo $6.000 | Dato del organizador del evento; no lo medimos |
-| TuCOP deja enviar COPm por la ruta que elige la página | No lo hemos hablado con TuCOP ni hecho un envío real |
+| TuCOP deja enviar por un puente a Stellar | Comprobado una vez, con 1 USDC. El envío completo con Jumper y WalletConnect falta terminarlo |
 | El precio que se muestra es el que se paga | Es una cotización de ese minuto y puede cambiar antes de firmar |
-| El viaje tarda cerca de 1 minuto | Es el tiempo que anuncia LI.FI; no lo medimos |
+| El viaje tarda cerca de 1 minuto | Es el tiempo que anuncia LI.FI. Nuestro único envío real, directo por Layerswap, tardó 17 segundos |
 | 1 USDC vale 1 dólar, al precio del día | El precio se actualiza una vez al día; MoneyGram y los bancos usan el suyo |
 | MoneyGram cobra 3 USDC | Es la tarifa de su ambiente de prueba; la real está por confirmar |
 | Un aliado entrega pesos en el banco | Falta elegirlo y firmar un acuerdo; el banco de prueba cobró cerca de 10 % |
@@ -120,10 +124,43 @@ Doña Marta solo ve **"Le llegarían $X"**. Por dentro, la página pide precio a
 - Gana la ruta que más pesos deja. Si la diferencia es menor de 1 %, gana la más rápida: casi siempre LI.FI.
 - Si un servicio falla, siguen las demás rutas.
 - El precio del dólar viene de una [base libre](https://github.com/fawazahmed0/exchange-api) que se actualiza cada día.
-- **Los precios son reales; el viaje de la plata es simulado.** La página no firma ni envía nada en esas redes.
+- **Los precios son reales; en "Traer mi plata" el viaje es simulado.** El puente de verdad se abre desde [`#real`](#envío-real-de-tucop-a-varial).
 - ¿Por qué USDC? Es la moneda que reciben las salidas a pesos en Stellar que revisamos, como MoneyGram y Abroad (Bre-B).
 
 Código: [`cambio.ts`](web/src/cambio.ts), [`puentes.ts`](web/src/puentes.ts), [`rutas.ts`](web/src/rutas.ts).
+
+## Envío real, de TuCOP a Varial
+`TuCOP (Celo) → puente → Varial (Stellar)`
+
+**Lo que ya hicimos, el 20/12/2026, en las redes públicas:**
+
+| | Red | Monto |
+|---|---|---|
+| Cambio de pesos a dólares, dentro de TuCOP | Celo | 8.000 COPm → 2,37 USDC |
+| Salió de TuCOP | Celo | 1 USDC |
+| Llegó a Varial | Stellar | 0,967 USDC |
+
+- El viaje tardó 17 segundos. Se hizo a mano: TuCOP envió a una dirección de depósito del puente Layerswap.
+- El cambio y el envío fueron dos pasos separados. De los 2,37 USDC se envió 1.
+- Es un solo envío: no es un promedio ni una garantía.
+
+**En la página** (`#real`, enlace debajo de **Traer mi plata**), la solución en tres pasos:
+1. **Conecte su TuCOP** con WalletConnect, dentro de Jumper.
+2. **¿A qué Varial llega?** La página revisa que la cuenta exista y que acepte USDC.
+3. **El puente**: COPm (Celo) → USDC (Stellar). El botón abre Jumper con un enlace que lleva la moneda, el monto y la cuenta de llegada.
+
+| Qué comprobamos | Estado |
+|---|---|
+| TuCOP se conecta a Jumper con WalletConnect y muestra la solicitud de firma | ✅ Visto en el celular |
+| Jumper cotiza COPm → USDC hacia una cuenta de Varial | ✅ Visto en pantalla |
+| El viaje completo con Jumper | 🟡 Falta terminarlo: no se firmó hasta el final |
+| El viaje completo con Layerswap, a mano | ✅ Hecho, en la tabla de arriba |
+
+Los montos son pequeños ($4.000 u $8.000) y quien firma es la persona, en TuCOP: la página nunca ve sus claves.
+
+**Opcional:** con `VITE_WALLETCONNECT`, un identificador público de [Reown](https://dashboard.reown.com), los tres pasos se hacen sin salir de la página, con LI.FI, el motor de Jumper. El permiso es por el monto exacto, la respuesta del puente se revisa antes de firmar y, si TuCOP no confirma, la pantalla no ofrece repetir. Solo lo probamos con una billetera simulada.
+
+Código: [`wallet-connect.ts`](web/src/wallet-connect.ts), [`envio-real.ts`](web/src/envio-real.ts), [`real.ts`](web/src/real.ts).
 
 ## La salida: billetes en MoneyGram
 En pantalla, Doña Marta sigue dos pasos: **Traer mi plata** y **Retirar en MoneyGram**.
@@ -177,7 +214,7 @@ Código: [`ancla.ts`](web/src/ancla.ts), [`pagar.ts`](web/src/pagar.ts).
 
 ## Tecnología
 - Contrato inteligente Soroban (Rust), Stellar testnet. USDC de prueba.
-- En la demo, el paso Celo → Stellar es simulado, con precios reales. Solo datos ficticios.
+- En la demo, el paso Celo → Stellar es simulado, con precios reales y datos ficticios. La excepción es `#real`.
 
 ## Desplegado en testnet
 | Qué | Dirección |
