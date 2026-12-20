@@ -123,3 +123,10 @@ button:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
 .firma .otra { min-height: 44px; padding: 4px; border: 0; background: none; box-shadow: none; color: inherit; font-size: 0.95rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
 .respaldo { margin: 0 0 12px; }
+
+/* Servicios que existen en la app Decaf, pero no en esta página: en gris y sin botón. */
+.posible { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.posible li { display: grid; grid-template-columns: 28px 1fr; align-items: center; gap: 8px; padding: 10px 12px; border: 2px dashed #555; background: #e4e0d0; color: #444; font-weight: 700; }
+.posible .icono { filter: grayscale(1); }
+.posible small { display: block; font-weight: 500; }
+.simulado .suave a { color: inherit; }

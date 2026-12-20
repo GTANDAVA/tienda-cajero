@@ -146,6 +146,17 @@ El banco y la cuenta son inventados: no llega plata a nadie. Para una salida rea
 - El pago va en XLM de prueba a una cuenta de demostración: $1.000 se muestran como 1 XLM. Es un ejemplo, no un precio.
 - El banco y Decaf siguen siendo simulados. Código: [`pago-huella.ts`](web/src/pago-huella.ts).
 
+**En gris, lo que la app Decaf ya ofrece.** La página lo muestra como posibilidad y no lo tiene conectado:
+
+| Servicio | Fuente |
+|---|---|
+| Comprar donde acepten Visa | [Tarjeta](https://intercom.help/decaf/en/articles/12487189-add-funds-to-your-card). Las suscripciones son un uso posible de la tarjeta, no una función aparte |
+| Google Pay y Apple Pay | [Google Pay](https://intercom.help/decaf/en/articles/13046409-add-your-digital-card-to-google-pay), [Apple Pay](https://intercom.help/decaf/en/articles/13046378-add-your-digital-card-to-apple-pay) |
+| Enviar pesos a la cuenta de otra persona | [Cuentas de terceros](https://intercom.help/decaf/en/articles/12771035-third-party-payments-latam) |
+| Sacar billetes en MoneyGram | [Retiro en efectivo](https://intercom.help/decaf/en/articles/11403352-withdraw-to-cash-using-moneygram) |
+
+La tarjeta virtual cuesta [5 dólares](https://intercom.help/decaf/en/articles/12152819-card-faq). Colombia no está en la lista de países excluidos. En su ayuda no encontramos recargas de celular ni pago de facturas, así que no los mostramos.
+
 `VITE_RESERVA_USDC` guarda en Varial los USDC de prueba del retiro en MoneyGram: si un envío los toca, la página no pide la firma.
 
 Código: [`ancla.ts`](web/src/ancla.ts), [`pagar.ts`](web/src/pagar.ts).

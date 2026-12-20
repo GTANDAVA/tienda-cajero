@@ -9,6 +9,13 @@ const MONTOS = [4_000, 5_000, 6_000];
 const COMPRA = 2_000;
 const MINIMO_NEQUI = 10; // USDC, según la ayuda de Decaf
 const EJEMPLO = 40_000;
+/** Lo que la app Decaf ya ofrece, según su ayuda (20/12/2026). Aquí solo se muestra: nada está conectado. */
+const EN_DECAF = [
+  ["🌐", "Comprar por internet y pagar suscripciones", "Donde acepten Visa"],
+  ["📱", "Pagar con el celular", "Google Pay o Apple Pay"],
+  ["👪", "Enviar pesos a la cuenta de otra persona", "Desde 10 USDC"],
+  ["💵", "Sacar billetes en MoneyGram", "Con un número de referencia"],
+];
 type Uso = "banco" | "decaf";
 
 let uso: Uso = "banco";
@@ -112,6 +119,10 @@ const decaf = () => `
     <button data-accion="nequi">Retirar a Nequi</button>
     <p class="suave">Nequi: mínimo ${MINIMO_NEQUI} USDC${dolar ? `, unos ${pesos(Math.ceil((MINIMO_NEQUI * dolar) / 100) * 100)}` : ""}.
       Esta página no está conectada con Decaf, Visa ni Nequi.</p>
+    <h2>En la app Decaf también puede</h2>
+    <ul class="posible">${EN_DECAF.map(([dibujo, que, como]) => `<li>${icono(dibujo)}<span>${que}<small>${como}</small></span></li>`).join("")}</ul>
+    <p class="suave">Aquí no se pueden usar todavía. La tarjeta virtual cuesta 5 dólares, una sola vez.
+      <a href="https://intercom.help/decaf/en/" target="_blank" rel="noreferrer">Ver la ayuda de Decaf (en inglés)</a></p>
   </div>`;
 
 registrar({
