@@ -5,9 +5,20 @@ import { caja } from "./conexion";
 import { pesos } from "./dinero";
 import { dolarHoy } from "./rutas";
 const pideDemo = new URLSearchParams(location.search).has("demo");
+/** En internet, quien no tiene Varial (por ejemplo, en el celular) ve la simulación y no un error. */
+const hayVarial = async () =>
+  location.hostname === "localhost" || (await (await import("@stellar/varial-sdk")).isConnected()).isConnected;
+
 /** Hay un servidor con la clave de prueba; con ?demo siempre se simula. */
-const hayGuichet = async () =>
-  !pideDemo && fetch("/api/moneygram").then(async (r) => r.ok && (await r.json()).lista === true).catch(() => false);
+const hayGuichet = async () => {
+  if (pideDemo) return false;
+  try {
+    const r = await fetch("/api/moneygram");
+    return r.ok && (await r.json()).lista === true && (await hayVarial());
+  } catch {
+    return false;
+  }
+};
 
 const INFO = "https://stellar.moneygram.com/stellaradapterservice/sep24/info"; // página pública de MoneyGram
 const MONTOS = [20_000, 40_000, 60_000];

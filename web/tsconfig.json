@@ -8,8 +8,10 @@
     "noUnusedLocals": true,
     "skipLibCheck": true,
     "noEmit": true,
+    "allowJs": true,
+    "checkJs": true,
     "allowImportingTsExtensions": true,
     "types": ["vite/client", "node"]
   },
-  "include": ["src", "servidor", "vite.config.ts"]
+  "include": ["src", "servidor", "api", "vite.config.ts"]
 }

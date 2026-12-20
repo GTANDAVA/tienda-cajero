@@ -120,10 +120,11 @@ En pantalla, Doña Marta sigue dos pasos: **Traer mi plata** y **Retirar en Mone
 - La salida por la tienda sigue en la página: `#mama` y `#tendero`.
 - Esta conexión adapta código anterior del mismo autor.
 
-Para probarla, agregue a `web/.env.local` la clave de prueba que entrega MoneyGram. Se queda en el servidor local; nunca llega al navegador ni al repositorio:
+Para probarla, agregue a `web/.env.local` la clave de prueba que entrega MoneyGram. Se queda en el servidor; nunca llega al navegador ni al repositorio:
 ```
 MONEYGRAM_SK=
 ```
+En Vercel, la misma variable va en **Settings → Environment Variables**. Quien abre la página sin Varial ve la simulación.
 
 ## Usar la plata sin sacar billetes
 **A mi banco** usa el [ancla de prueba oficial de Stellar](https://testanchor.stellar.org/.well-known/stellar.toml), con los estándares SEP-10 y SEP-24:
