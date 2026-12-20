@@ -40,6 +40,14 @@ async function aceptarMoneda(codigo: string, emisor: string) {
   return 0;
 }
 
+/** Solo lee la dirección pública, sin firmar. Sirve en cualquier red. */
+export async function direccionVarial() {
+  if (!(await isConnected()).isConnected) throw new Error("Varial funciona en el computador. Aquí puede pegar su dirección.");
+  const r = await requestAccess();
+  revisar(r.error);
+  return r.address;
+}
+
 async function conectar() {
   if (!(await isConnected()).isConnected) throw new Error("Varial funciona en el computador, con su extensión instalada.");
   const r = await requestAccess();
