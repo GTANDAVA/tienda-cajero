@@ -31,6 +31,12 @@ const jumper = () => "https://jumper.xyz/?" + new URLSearchParams({
   toChain: STELLAR_LIFI, toToken: USDC_STELLAR, toAddress: llegada,
 });
 
+/** El camino que ya probamos: la persona envía USDC desde TuCOP, sin conectar la billetera. */
+const layerswap = () => "https://layerswap.io/app?" + new URLSearchParams({
+  from: "CELO_MAINNET", fromAsset: "USDC", to: "STELLAR_MAINNET", toAsset: "USDC",
+  amount: "1", depositMethod: "deposit_address", ...(llegada ? { destAddress: llegada } : {}),
+});
+
 const pasoLlegada = () => llegada
   ? `<p>Llega a su Varial: <b>${corta(llegada)}</b></p><button data-accion="otra">Cambiar la cuenta</button>`
   : `<button class="principal" data-accion="varial">Usar mi Varial</button>
@@ -79,6 +85,9 @@ registrar({
     ${paso ? viaje() : `<section class="tarjeta"><h2>1. Conecte su TuCOP</h2>${pasoTucop()}</section>
     <section class="tarjeta"><h2>2. ¿A qué Varial llega?</h2>${pasoLlegada()}</section>
     <section class="tarjeta"><h2>3. El puente</h2>${pasoPuente()}</section>`}
+    ${paso ? "" : `<section class="confianza"><p>✅ <b>Otra opción, ya probada: Layerswap.</b> Cambie a dólares (USDC) en TuCOP
+      y envíelos a la dirección que da el puente. Salió 1 USDC y llegaron 0,967 a Varial.
+      <a href="${limpio(layerswap())}" target="_blank" rel="noreferrer">Abrir Layerswap</a></p></section>`}
     <a class="enlace" href="#tucop">Volver</a>`,
   acciones: {
     async varial() {

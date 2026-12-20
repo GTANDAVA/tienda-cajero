@@ -144,7 +144,7 @@ Código: [`cambio.ts`](web/src/cambio.ts), [`puentes.ts`](web/src/puentes.ts), [
 - El cambio y el envío fueron dos pasos separados. De los 2,37 USDC se envió 1.
 - Es un solo envío: no es un promedio ni una garantía.
 
-**En la página** (`#real`, enlace debajo de **Traer mi plata**), la solución en tres pasos:
+**En la página** (`#real`, enlace arriba en **TuCOP**), la solución en tres pasos:
 1. **Conecte su TuCOP** con WalletConnect, dentro de Jumper.
 2. **¿A qué Varial llega?** La página revisa que la cuenta exista y que acepte USDC.
 3. **El puente**: COPm (Celo) → USDC (Stellar). El botón abre Jumper con un enlace que lleva la moneda, el monto y la cuenta de llegada.
