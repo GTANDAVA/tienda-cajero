@@ -6,5 +6,6 @@ import "./tendero";
 import "./tucop";
 import "./pagar";
 import "./moneygram";
+import "./real";
 
 iniciar(caja.cinta);

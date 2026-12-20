@@ -132,3 +132,11 @@ button:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
 .posible em, .pronto em { padding: 2px 8px; background: var(--blanco); color: #333; font-size: 14px; font-style: normal; font-weight: 700; }
 .pronto { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .simulado .suave a { color: inherit; }
+
+/* Envío real: dirección para pegar y código para escanear. */
+.confianza a { color: inherit; }
+body:has(.con-plata) .cinta { display: none; } /* aquí los datos no son ficticios */
+.tarjeta label { display: grid; gap: 6px; font-weight: 700; }
+.tarjeta input { font: inherit; min-height: 52px; width: 100%; padding: 8px 12px; border: 3px solid #000; border-radius: 0; background: var(--blanco); color: var(--negro); }
+.qr { max-width: 300px; width: 100%; margin-inline: auto; background: #fff; border: 3px solid #000; }
+.qr svg { display: block; width: 100%; height: auto; }

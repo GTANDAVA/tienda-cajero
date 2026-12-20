@@ -61,7 +61,9 @@ registrar({
       <ol class="pasos">${PASOS.map((t, i) => `<li data-n="${i + 1}" class="${i < hechos ? "hecho" : ""}">${t}</li>`).join("")}</ol>
       <button class="principal" data-accion="traer">Traer mi plata</button>
       ${hechos === PASOS.length ? `<a class="seguir" href="#pagar">Enviar a mi banco</a><a class="seguir" href="#moneygram">Retirar en MoneyGram</a>` : ""}
-    </section>`;
+    </section>
+    <section class="confianza"><p><b>Ya lo hicimos con plata de verdad.</b> El 20 de diciembre salió 1 USDC de TuCOP
+      y llegaron 0,967 USDC a Varial, en Stellar, en 17 segundos. <a href="#real">Ver cómo se hace</a></p></section>`;
   },
   acciones: {
     monto(v) {
