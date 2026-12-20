@@ -13,13 +13,17 @@
    - [Transferencia al banco de prueba](https://stellar.expert/explorer/testnet/tx/fe0d6ba695f99868958725cd051e0789078f30d2f62acada5aa052e07285e276)
    - [Envío a la cuenta de demostración tipo Decaf](https://stellar.expert/explorer/testnet/tx/5ac8401719f5d22211627ae25d95a0f903eee212526713f6d1c5d66cd1100261)
 
-**Ya pasó una vez con plata de verdad:** el 20/12/2026 salió 1 USDC de TuCOP (Celo) y llegaron 0,967 USDC a Varial (Stellar) en 17 segundos. [Salida en Celo](https://celoscan.io/tx/0xdba39fb2df5827fbbbd481e2faf725e2386bee49085baa26b9c6d2819e790d4f) · [Llegada en Stellar](https://stellar.expert/explorer/public/tx/16f569226341a708479ad9fe75283e077860882a399370d036eaeaba63def165) · [Cómo se hizo](#envío-real-de-tucop-a-varial).
+**Ya pasó dos veces con plata de verdad, el 20/12/2026:**
+- **Con Jumper, en 10 segundos:** salieron 4.393 pesos digitales (COPm) de TuCOP y llegaron 1,27 USDC a Varial. [Salida en Celo](https://celoscan.io/tx/0x84e7774daa078b6fdb6d9dac8eb1694d866cff6cae49042731e3fc386779f1bc) · [Llegada en Stellar](https://stellar.expert/explorer/public/tx/ce25178a9bf88ec10fa8132905da3f3e52b84d8b755e472a359e54d6b5a701d2)
+- **Con Layerswap, en 17 segundos:** salió 1 USDC y llegaron 0,967 USDC. [Salida en Celo](https://celoscan.io/tx/0xdba39fb2df5827fbbbd481e2faf725e2386bee49085baa26b9c6d2819e790d4f) · [Llegada en Stellar](https://stellar.expert/explorer/public/tx/16f569226341a708479ad9fe75283e077860882a399370d036eaeaba63def165)
+
+[Cómo se hizo](#envío-real-de-tucop-a-varial).
 
 Hecho durante el evento con ayuda de un asistente de IA. El recorrido del jurado usa testnet y datos de prueba. La única parte con plata de verdad es la pantalla `#real`, opcional y con montos mínimos.
 
 **Su plata de TuCOP, en billetes. Sin palabras raras y sin buscar la mejor ruta.**
 
-*In short: digital Colombian pesos on Celo (COPm) become cash through Stellar. An invisible route finder compares live prices, and MoneyGram pays out the cash. The withdrawal runs on Stellar testnet with MoneyGram's test environment; the Celo leg is simulated with real prices. We also moved 1 real USDC from TuCOP to a Stellar wallet through a bridge, by hand, in 17 seconds.*
+*In short: digital Colombian pesos on Celo (COPm) become cash through Stellar. An invisible route finder compares live prices, and MoneyGram pays out the cash. The withdrawal runs on Stellar testnet with MoneyGram's test environment; the Celo leg is simulated with real prices. We also moved real COPm from TuCOP to USDC in a Stellar wallet through Jumper, in 10 seconds.*
 
 ## ¿Por qué Mano a Mano?
 - La plata sale del celular y llega a la mano de Doña Marta, en pesos.
@@ -58,7 +62,7 @@ La espera del pago con huella está acelerada, y el video lo indica. La voz fue 
 | Precios de las rutas | ✅ Reales, consultados en vivo |
 | Viaje de Celo a Stellar | 🟡 Simulado en **Traer mi plata** |
 | Envío real de TuCOP a Varial, a mano por un puente | ✅ Hecho una vez con 1 USDC |
-| TuCOP → Varial con Jumper (WalletConnect) | 🟡 La página lo prepara; TuCOP se conectó, falta terminar un envío |
+| TuCOP → Varial con Jumper (WalletConnect) | ✅ Hecho una vez con 4.393 COPm; la página prepara el enlace |
 | Pago de USDC en Stellar | ✅ Real en testnet, con USDC de prueba |
 | Retiro en MoneyGram | ✅ Ambiente de prueba: da una referencia, no billetes |
 | Transferencia a un banco | ✅ Real en testnet, con el ancla de prueba de Stellar; el banco es ficticio |
@@ -91,9 +95,9 @@ Lo que suponemos para esta demo, y lo que falta comprobar:
 | Hipótesis | Límite |
 |---|---|
 | La rampa actual tarda hasta 24 horas y pide mínimo $6.000 | Dato del organizador del evento; no lo medimos |
-| TuCOP deja enviar por un puente a Stellar | Comprobado una vez, con 1 USDC. El envío completo con Jumper y WalletConnect falta terminarlo |
+| TuCOP deja enviar por un puente a Stellar | Comprobado dos veces, con montos pequeños y desde una sola billetera |
 | El precio que se muestra es el que se paga | Es una cotización de ese minuto y puede cambiar antes de firmar |
-| El viaje tarda cerca de 1 minuto | Es el tiempo que anuncia LI.FI. Nuestro único envío real, directo por Layerswap, tardó 17 segundos |
+| El viaje tarda cerca de 1 minuto | Es el tiempo que anuncia LI.FI. Nuestros dos envíos reales tardaron 10 y 17 segundos, sin contar las firmas |
 | 1 USDC vale 1 dólar, al precio del día | El precio se actualiza una vez al día; MoneyGram y los bancos usan el suyo |
 | MoneyGram cobra 3 USDC | Es la tarifa de su ambiente de prueba; la real está por confirmar |
 | Un aliado entrega pesos en el banco | Falta elegirlo y firmar un acuerdo; el banco de prueba cobró cerca de 10 % |
@@ -134,20 +138,18 @@ Código: [`cambio.ts`](web/src/cambio.ts), [`puentes.ts`](web/src/puentes.ts), [
 
 **Lo que ya hicimos, el 20/12/2026, en las redes públicas:**
 
-| | Red | Monto | Hora (Colombia) | Transacción |
-|---|---|---|---|---|
-| Cambio de pesos a dólares, dentro de TuCOP | Celo | 8.000 COPm → 2,37 USDC | 10:30:38 | |
-| Salió de TuCOP | Celo | 1 USDC | 10:39:15 | [`0xdba39fb2…790d4f`](https://celoscan.io/tx/0xdba39fb2df5827fbbbd481e2faf725e2386bee49085baa26b9c6d2819e790d4f) |
-| Llegó a Varial | Stellar | 0,967 USDC | 10:39:32 | [`16f56922…def165`](https://stellar.expert/explorer/public/tx/16f569226341a708479ad9fe75283e077860882a399370d036eaeaba63def165) |
+| | Con Jumper | Con Layerswap, a mano |
+|---|---|---|
+| Salió de TuCOP (Celo) | 4.393,56 COPm, a las 11:54:43 | 1 USDC, a las 10:39:15 |
+| Llegó a Varial (Stellar) | 1,272635 USDC, a las 11:54:53 | 0,967 USDC, a las 10:39:32 |
+| Tiempo entre las dos redes | **10 segundos** | **17 segundos** |
+| Transacción de salida | [`0x84e7774d…79f1bc`](https://celoscan.io/tx/0x84e7774daa078b6fdb6d9dac8eb1694d866cff6cae49042731e3fc386779f1bc) | [`0xdba39fb2…790d4f`](https://celoscan.io/tx/0xdba39fb2df5827fbbbd481e2faf725e2386bee49085baa26b9c6d2819e790d4f) |
+| Transacción de llegada | [`ce25178a…a701d2`](https://stellar.expert/explorer/public/tx/ce25178a9bf88ec10fa8132905da3f3e52b84d8b755e472a359e54d6b5a701d2) | [`16f56922…def165`](https://stellar.expert/explorer/public/tx/16f569226341a708479ad9fe75283e077860882a399370d036eaeaba63def165) |
 
-**Para comprobarlo:**
-1. Abra la salida en Celo: 1 USDC va a la dirección de depósito del puente.
-2. Abra la llegada en Stellar: el puente paga 0,967 USDC a la cuenta de Varial.
-3. Compare las horas: 17 segundos entre las dos.
-
-- El viaje tardó 17 segundos. Se hizo a mano: TuCOP envió a una dirección de depósito del puente Layerswap.
-- El cambio y el envío fueron dos pasos separados. De los 2,37 USDC se envió 1.
-- Es un solo envío: no es un promedio ni una garantía.
+- Horas de Colombia. El tiempo no cuenta las firmas en el celular.
+- Para Layerswap, primero se cambiaron 8.000 COPm por 2,37 USDC dentro de TuCOP.
+- Jumper calculó un impacto de precio de cerca de 3 % para ese monto tan pequeño.
+- Son dos envíos: no son un promedio ni una garantía.
 
 **En la página** (`#real`, enlace arriba en **TuCOP**), la solución en tres pasos:
 1. **Conecte su TuCOP** con WalletConnect, dentro de Jumper.
@@ -158,7 +160,7 @@ Código: [`cambio.ts`](web/src/cambio.ts), [`puentes.ts`](web/src/puentes.ts), [
 |---|---|
 | TuCOP se conecta a Jumper con WalletConnect y muestra la solicitud de firma | ✅ Visto en el celular |
 | Jumper cotiza COPm → USDC hacia una cuenta de Varial | ✅ Visto en pantalla |
-| El viaje completo con Jumper | 🟡 Falta terminarlo: no se firmó hasta el final |
+| El viaje completo con Jumper, de COPm a USDC en Varial | ✅ Hecho, en la tabla de arriba |
 | El viaje completo con Layerswap, a mano | ✅ Hecho, en la tabla de arriba |
 
 Los montos son pequeños ($4.000 u $8.000) y quien firma es la persona, en TuCOP: la página nunca ve sus claves.
@@ -175,7 +177,7 @@ Los montos son pequeños ($4.000 u $8.000) y quien firma es la persona, en TuCOP
 | Conectar TuCOP | Sí, con WalletConnect | No |
 | Qué sale de TuCOP | Pesos (COPm) | Dólares (USDC), después de un cambio en TuCOP |
 | Firmas en TuCOP | Permiso y envío | Cambio y envío |
-| Prueba real hasta Varial | 🟡 Falta terminarla | ✅ 1 USDC → 0,967 USDC en 17 segundos |
+| Prueba real hasta Varial | ✅ 4.393 COPm → 1,27 USDC en 10 segundos | ✅ 1 USDC → 0,967 USDC en 17 segundos |
 
 **Opcional:** con `VITE_WALLETCONNECT`, un identificador público de [Reown](https://dashboard.reown.com), los tres pasos se hacen sin salir de la página, con LI.FI, el motor de Jumper. El permiso es por el monto exacto, la respuesta del puente se revisa antes de firmar y, si TuCOP no confirma, la pantalla no ofrece repetir. Solo lo probamos con una billetera simulada.
 

@@ -53,7 +53,7 @@ registrar({
     if (!precios.has(cop)) void consultar(cop);
     return `
     <h1>Traer mi plata de TuCOP</h1>
-    <p class="confianza"><span>✅ Ya pasó con plata de verdad: de TuCOP a Varial en 17 segundos.
+    <p class="confianza"><span>✅ Ya pasó con plata de verdad: de TuCOP a Varial en 10 segundos.
       <a href="#real">Ver cómo se hace</a></span></p>
     <p class="suave">Buscamos por usted la ruta que más le deja. <b>En esta pantalla, el viaje es una simulación.</b></p>
     <section class="tarjeta">

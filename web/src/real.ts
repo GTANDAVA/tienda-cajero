@@ -82,10 +82,12 @@ registrar({
   pintar: async () => `
     <h1>De TuCOP a Varial</h1>
     <p class="suave con-plata"><b>Aquí se mueve plata real.</b> Usted firma en TuCOP; esta página nunca ve sus claves.</p>
+    <p class="confianza"><span>✅ Ya lo hicimos con Jumper: salieron 4.393 COPm y llegaron 1,27 USDC en 10 segundos.
+      <a href="https://stellar.expert/explorer/public/tx/ce25178a9bf88ec10fa8132905da3f3e52b84d8b755e472a359e54d6b5a701d2" target="_blank" rel="noreferrer">Ver la llegada en Stellar</a></span></p>
     ${paso ? viaje() : `<section class="tarjeta"><h2>1. Conecte su TuCOP</h2>${pasoTucop()}</section>
     <section class="tarjeta"><h2>2. ¿A qué Varial llega?</h2>${pasoLlegada()}</section>
     <section class="tarjeta"><h2>3. El puente</h2>${pasoPuente()}</section>`}
-    ${paso ? "" : `<section class="confianza"><p>✅ <b>Otra opción, ya probada: Layerswap.</b> Cambie a dólares (USDC) en TuCOP
+    ${paso ? "" : `<section class="confianza"><p>✅ <b>Otra opción, también probada: Layerswap.</b> Cambie a dólares (USDC) en TuCOP
       y envíelos a la dirección que da el puente. Salió 1 USDC y llegaron 0,967 a Varial.
       <a href="${limpio(layerswap())}" target="_blank" rel="noreferrer">Abrir Layerswap</a></p></section>`}
     <a class="enlace" href="#tucop">Volver</a>`,
