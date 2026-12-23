@@ -6,7 +6,7 @@ import { fondear } from "./varial";
 
 const CLAVE = "tienda-cajero:billetera";
 const DECAF = "tienda-cajero:decaf-demo";
-const RESERVA = Number(import.meta.env.VITE_RESERVA_USDC || 0); // lo que Varial guarda para el retiro en MoneyGram
+const RESERVA = Number(import.meta.env.VITE_RESERVA_USDC || 6); // lo que Varial guarda para el retiro en MoneyGram, también en internet
 const MARGEN = 0.1; // cubre un cambio pequeño del dólar entre dos visitas
 
 /** Cuánto USDC tiene, o null si la billetera todavía no existe en la red. */

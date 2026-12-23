@@ -158,7 +158,8 @@ registrar({
       avisar("Listo. Su huella ya es su llave.");
     },
     async transferir(v) {
-      if (enRed) {
+      // Con Varial, también en internet: el formulario del banco de prueba de Stellar (SEP-24).
+      if (enRed || v === "varial") {
         const [{ prepararTransferencia }, dolar] = await Promise.all([import("./ancla"), dolarHoy()]);
         tramite = await prepararTransferencia(Math.ceil((cop / dolar) * 100) / 100);
         return;
