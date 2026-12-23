@@ -201,7 +201,7 @@ MONEYGRAM_SK=
 En Vercel, la misma variable va en **Settings → Environment Variables**. Quien abre la página sin Varial ve la simulación.
 
 ## Usar la plata sin sacar billetes
-**A mi banco** usa el [ancla de prueba oficial de Stellar](https://testanchor.stellar.org/.well-known/stellar.toml), con los estándares SEP-10 y SEP-24:
+**A mi banco** usa el [ancla de prueba oficial de Stellar](https://testanchor.stellar.org/.well-known/stellar.toml), con los estándares SEP-10 y SEP-24. **Funciona solo con la firma de Varial, también en el sitio en internet.** Con la huella, el pago va en XLM de prueba, sin la ventana del banco.
 1. Varial firma una vez y llena una billetera de prueba.
 2. Se abre la ventana del banco de prueba. La página muestra qué dato va en cada casilla.
 3. La página revisa el monto, la moneda y el número de control, y paga en Stellar testnet.
@@ -216,7 +216,7 @@ El banco y la cuenta son inventados: no llega plata a nadie. Para una salida rea
 **Con la huella (sitio en internet).** Quien abre la página en un aparato con huella firma el pago con una passkey, sin extensión. En el computador también puede **firmar con Varial**:
 - La cuenta es un contrato inteligente en testnet. Una cuenta de prueba del navegador paga el costo de la red.
 - El pago va en XLM de prueba a una cuenta de demostración: $1.000 se muestran como 1 XLM. Es un ejemplo, no un precio.
-- El banco y Decaf siguen siendo simulados. Código: [`pago-huella.ts`](web/src/pago-huella.ts).
+- Con la huella, el banco y Decaf son simulados; con Varial, el banco abre el formulario SEP-24. Código: [`pago-huella.ts`](web/src/pago-huella.ts).
 
 **En gris, lo que Decaf ofrece en su app.** Son botones marcados "simulado": la página los muestra como posibilidad y no los tiene conectados.
 
