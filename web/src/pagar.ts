@@ -72,7 +72,8 @@ const principal = (accion: string, texto: string) => {
     ? `<button class="principal" data-accion="${accion}">${icono("👆")}${texto}</button>`
     : `<button class="principal" data-accion="cuenta" data-valor="${tiene ? "" : "nueva"}">${icono("👆")}${tiene ? "Entrar con mi huella" : "Activar mi huella"}</button>`;
   return `<div class="firma">${boton}<button class="otra" data-accion="${accion}" data-valor="varial">o firmar con Varial</button></div>
-  ${tiene && !cuenta ? `<button data-accion="cuenta" data-valor="nueva">Crear una cuenta nueva</button>` : ""}`;
+  ${tiene && !cuenta ? `<button data-accion="cuenta" data-valor="nueva">Crear una cuenta nueva</button>` : ""}
+  ${cuenta ? "" : `<button class="otra" data-accion="cuenta" data-valor="celular">${icono("📱")}Usar mi celular</button>`}`;
 };
 const aviso = () => `Pago de prueba en Stellar: ${cop / 1_000} XLM sin valor, a una cuenta de demostración. No llega plata a una cuenta real.`;
 
@@ -151,8 +152,8 @@ registrar({
     },
     async cuenta(v) {
       const [{ abrirCuenta }, { cuentaHuella }] = await Promise.all([import("./pago-huella"), import("./huella")]);
-      avisar("Un momento. Toque el lector cuando se lo pida.");
-      await abrirCuenta(v === "nueva");
+      avisar(v === "celular" ? "Escanee el código QR con su celular." : "Un momento. Toque el lector cuando se lo pida.");
+      await abrirCuenta(v ?? "");
       cuenta = cuentaHuella();
       avisar("Listo. Su huella ya es su llave.");
     },

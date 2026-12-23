@@ -12,7 +12,9 @@ const ORIGEN = "tienda-cajero:llave-origen";
 // Recordamos si la llave vive en este aparato: así no se abre por error la ventana "usa su celular".
 const webAuthn: NonNullable<PasskeyKitConfig["WebAuthn"]> = {
   async startRegistration({ optionsJSON }) {
-    const r = await startRegistration({ optionsJSON });
+    // Con el celular, el navegador muestra directo el código QR.
+    const celular = optionsJSON.authenticatorSelection?.authenticatorAttachment === "cross-platform";
+    const r = await startRegistration({ optionsJSON: celular ? { ...optionsJSON, hints: ["hybrid"] } : optionsJSON });
     const origen: AuthenticatorTransportFuture[] = r.authenticatorAttachment === "platform" ? ["internal"] : (r.response.transports ?? []);
     localStorage.setItem(ORIGEN, JSON.stringify({ id: r.id, origen }));
     return r;
@@ -28,23 +30,32 @@ const kit = new PasskeyKit({ rpcUrl: RPC_URL, networkPassphrase: RED, walletWasm
 let cuenta = "";
 export const cuentaHuella = () => cuenta;
 
-async function conHuella<T>(paso: () => Promise<T>): Promise<T> {
+async function conHuella<T>(paso: () => Promise<T>, creando = false): Promise<T> {
   try {
     return await paso();
   } catch (e) {
     const texto = `${(e as Error)?.name} ${(e as Error)?.message}`;
+    // Si el computador no guarda la llave (por ejemplo, Windows Hello falla), se propone el celular.
+    if (creando && /registration failed|NotAllowed|InvalidState|NotSupported|abort|Unknown/i.test(texto))
+      throw new Error("Este computador no guardó la llave. Toque «Usar mi celular».");
     if (/NotAllowed|abort|authentication failed/i.test(texto)) throw new Error("No se leyó la huella. Intente de nuevo.");
     throw e;
   }
 }
 
-/** Primera vez: crea la llave y la cuenta. */
-export async function crearCuenta() {
+/** Primera vez: crea la llave y la cuenta. Con el celular, la llave queda en el teléfono (código QR). */
+export async function crearCuenta(celular = false) {
   await pagador();
-  const nueva = await conHuella(() =>
-    kit.createWallet("Mano a Mano", "Mi cuenta Mano a Mano", {
-      authenticatorSelection: { residentKey: "required", userVerification: "required" },
-    }),
+  const nueva = await conHuella(
+    () =>
+      kit.createWallet("Mano a Mano", "Mi cuenta Mano a Mano", {
+        authenticatorSelection: {
+          residentKey: "required",
+          userVerification: "required",
+          ...(celular ? { authenticatorAttachment: "cross-platform" as const } : {}),
+        },
+      }),
+    true,
   );
   const tx = TransactionBuilder.fromXDR(nueva.signedTx, RED);
   const op = tx.operations[0] as Operation.InvokeHostFunction;

@@ -27,12 +27,14 @@ async function claro<T>(paso: () => Promise<T>, mensaje: string): Promise<T> {
     return await paso();
   } catch (e) {
     const texto = e instanceof Error ? e.message : "";
-    throw /huella|red de prueba|La red|La operación|Varial/.test(texto) ? e : new Error(mensaje);
+    throw /huella|llave|red de prueba|La red|La operación|Varial/.test(texto) ? e : new Error(mensaje);
   }
 }
 
-export async function abrirCuenta(nueva: boolean) {
-  if (nueva) await claro(crearCuenta, "No se pudo crear la cuenta. Intente de nuevo.");
+/** "nueva": llave en este aparato; "celular": llave en el teléfono; "": la llave que ya existe. */
+export async function abrirCuenta(modo: string) {
+  if (modo === "nueva" || modo === "celular")
+    await claro(() => crearCuenta(modo === "celular"), "No se pudo crear la cuenta. Intente de nuevo.");
   else await claro(entrarConHuella, "No encontramos su cuenta en este aparato. Cree una nueva.");
 }
 
