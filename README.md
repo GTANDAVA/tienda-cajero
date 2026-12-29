@@ -1,5 +1,8 @@
 # Mano a Mano
 
+> 🏆 **1.er lugar, Track 1 (Liquidez)**, Stellar Builder Day Medellín | BAF x Stellar, diciembre 2026.
+> El jurado: «Resuelve de frente el dolor de liquidez.»
+
 ## Para el jurado (2 minutos)
 **▶ [Ver el video de la demo (1:26)](https://youtu.be/zFk9ER4MYlQ)**, con voz y subtítulos en español.
 
